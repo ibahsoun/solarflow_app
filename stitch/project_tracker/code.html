@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SolarFlow CRM - Project Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background-color: #f7f9fb;
+    }
+    .kanban-column {
+      min-width: 300px;
+      max-width: 300px;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* === SolarFlow UI uplift === */
+    body{background:radial-gradient(1100px 520px at 100% -8%,rgba(13,99,27,.06),transparent 60%),#f7f9fb!important}
+    aside h1{color:#a3f69c!important}
+    .shadow-sm{box-shadow:0 1px 2px rgba(16,24,20,.04),0 6px 18px -6px rgba(16,24,20,.10)!important}
+    .shadow-md{box-shadow:0 10px 28px -8px rgba(16,24,20,.14)!important}
+    .shadow-lg,.shadow-xl{box-shadow:0 18px 40px -12px rgba(13,99,27,.22)!important}
+    .bg-primary{background-image:linear-gradient(135deg,#127f28,#0a4d15)}
+    button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e6e8ea",
+            "primary": "#0d631b",
+            "on-primary-fixed": "#002204",
+            "surface-container-highest": "#e0e3e5",
+            "primary-container": "#2e7d32",
+            "inverse-primary": "#88d982",
+            "on-background": "#191c1e",
+            "surface-tint": "#1b6d24",
+            "outline": "#707a6c",
+            "on-primary-container": "#cbffc2",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#000767",
+            "surface-container": "#eceef0",
+            "surface-dim": "#d8dadc",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary-container": "#6f5100",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#5c65c0",
+            "inverse-surface": "#2d3133",
+            "background": "#f7f9fb",
+            "on-primary": "#ffffff",
+            "secondary-container": "#fec330",
+            "on-surface-variant": "#40493d",
+            "primary-fixed-dim": "#88d982",
+            "tertiary-fixed": "#e0e0ff",
+            "on-tertiary-fixed-variant": "#343d96",
+            "surface-container-low": "#f2f4f6",
+            "secondary-fixed-dim": "#f8bd2a",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#005312",
+            "on-secondary-fixed": "#261a00",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e0e3e5",
+            "secondary": "#795900",
+            "on-tertiary-container": "#f1efff",
+            "surface-bright": "#f7f9fb",
+            "primary-fixed": "#a3f69c",
+            "on-surface": "#191c1e",
+            "surface": "#f7f9fb",
+            "secondary-fixed": "#ffdfa0",
+            "tertiary-fixed-dim": "#bdc2ff",
+            "outline-variant": "#bfcaba",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#434ca5",
+            "on-secondary-fixed-variant": "#5c4300"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.5rem",
+            "lg": "0.625rem",
+            "xl": "0.875rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-xs": "4px",
+            "stack-sm": "8px",
+            "stack-lg": "24px",
+            "stack-md": "16px",
+            "stack-xl": "40px",
+            "gutter": "24px",
+            "base": "8px",
+            "container-padding-desktop": "32px",
+            "container-padding-mobile": "16px"
+          },
+          "fontFamily": {
+            "label-md": ["IBM Plex Sans"],
+            "title-lg": ["IBM Plex Sans"],
+            "headline-lg": ["IBM Plex Sans"],
+            "body-lg": ["IBM Plex Sans"],
+            "headline-lg-mobile": ["IBM Plex Sans"],
+            "headline-md": ["IBM Plex Sans"],
+            "display-lg": ["IBM Plex Sans"],
+            "body-md": ["IBM Plex Sans"],
+            "label-sm": ["IBM Plex Sans"]
+          },
+          "fontSize": {
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+            "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-gradient-to-b from-[#0d3a1b] to-[#121619] flex flex-col py-stack-lg z-50">
+<div class="px-gutter mb-stack-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="solar_power">solar_power</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-fixed leading-none">SolarFlow</h1>
+<p class="text-label-sm text-surface-variant">Precision Utility</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Item: Project Tracker -->
+<a class="flex items-center gap-3 px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-3 px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-label-md text-label-md">Site Survey</span>
+</a>
+<a class="flex items-center gap-3 px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">AI Plan Generator</span>
+</a>
+<a class="flex items-center gap-3 px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="request_quote">request_quote</span>
+<span class="font-label-md text-label-md">Quotations</span>
+</a>
+<a class="flex items-center gap-3 px-gutter py-3 text-primary-fixed bg-primary-container/20 border-r-4 border-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="engineering">engineering</span>
+<span class="font-label-md text-label-md">Project Tracker</span>
+</a>
+<a class="flex items-center gap-3 px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-gutter mt-auto">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+        New Project
+      </button>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-[280px] right-0 h-16 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-gutter z-40 shadow-sm">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-label-md focus:ring-2 focus:ring-primary/20" placeholder="Search projects, clients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface font-bold">Ahmed Al-Farsi</p>
+<p class="text-label-sm text-on-surface-variant">Senior Engineer</p>
+</div>
+<img alt="User profile" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA9eVhfG6LO6HmsFxnBYFUFEjjj3eLjKglx5Bv3Mm2F5IweFEWTtV2I51I8r1l6AricHdt6v4kE4N55a_Fd_dgf5Mzp25YsOkKPoh21TurA30jHen3V76EWtrv0V7rrDaEW6OWQkkib8gzqrTP6jjSMMNywH7ISSzko-kmFTmhdQblYG1jS1vJoHo2xU-Yo3oO5r5hvWl5dFChM1PUsnOViHrarYND66xmArpOCaBesx7GLV76KSgl0YxbPS4ZRpxU8ydw477BD1UV"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-[280px] mt-16 p-gutter h-[calc(100vh-64px)] overflow-hidden flex flex-col">
+<!-- Header Actions -->
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Installation Tracker</h2>
+<p class="text-body-md text-on-surface-variant">Real-time solar deployment pipeline across UAE regions.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2 mr-4">
+<img alt="Team member" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIh-3BHlw07539EbrSZ7sZX4YgVq5IfvqN9O3BPlmSq8Wb34DiHkU6Ljiuu4ZNJTYUH0M65khucPTCIuiZNOegFKL1-8SAnhymz9En4qEbofsEeIQu-cNDELxFQ5maJWljpmamskXaPZVbiu89gRKXKPSMlNRLqDvvl_1_kPAjyAyzWAfGlpAgssY_FWI95lrbohAGQXJZ_vlZ9UGohoDJHaN93R1nw7cLQOLXNJiyoqSkv9rxNpHLRt8Y3MqHS9p7GGjoDfR5hcHT"/>
+<img alt="Team member" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWAbtjqmqjoPQo3zCjpFqMK9hZW06tPSgKOhdjZLBmhtRAAPr7ViVbky_qqh-wYGNHtHjttexiQqn0lweq65Z-RxO3K7RlANWAKLzoWyYOBNFdGqzA7dM1X5LNbdD1lRqQS6Ck4uyvxU3_iLVKbTIxetPvV9kL2ySei6OWGPD1q3qOfbp7VW9_Y1bDNx_r3-9XXorE8czoi3rXRmd9BgEizyEILzR-4agVYVZUHOd7V1rhHB2Q9AEGxvG5sIUh1c3M7WKxEjba-Xvx"/>
+<img alt="Team member" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRiDfhkxSB9bD264Zf0GgboeuJyNcrsOKHLyIpH4DE42dxI5IOVFyUMi8MuHYdKVrk29zIGtwl0iylBlgtTeI2nZvmytQf-3R3vPNrSuSibAeko-TZmTmWm01snYVlxRFQbJkEc9mJjBpF_Fd6z4CSOOF3ei6xVkVWKbEJ3QIt7RkzBq3TppGBngPjF2ge8wg2dmkG88nZHfGy3_46gaTgk37eqoTKr7dbtKLkQyYRbnSlTk1lBQOJOCkamvsC1LY9dLbunq5Y1a47"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+<button class="px-4 py-2 border border-outline rounded-xl font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+          Filter
+        </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-xl font-label-md text-label-md shadow-sm">
+          Export Report
+        </button>
+</div>
+</div>
+<!-- Kanban Board -->
+<div class="flex-1 overflow-x-auto custom-scrollbar flex gap-4 pb-4">
+<!-- Column: Leads -->
+<div class="kanban-column flex flex-col bg-surface-container-low rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Leads</h3>
+<span class="text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full">4</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_horiz">more_horiz</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1">
+<!-- Card -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md font-bold">Residential</span>
+<span class="material-symbols-outlined text-surface-variant group-hover:text-primary transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Majid Residences</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">12.5 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh3Ygp6yumey343wCMpc50tga805B1nATh0d7RZi0KYID0hury1-eRIbR5qRGULwQAgGY7Yof29XzIFw54HNUXUGA7ntP3Pkf9kJJpHu4wWxjBea1q5g9PPegCRfBlMm_J-mbdZUzuwLr5zDLrRY7CfotAJs9iegdhctdBh_aXJ1aVst6TNbPsvMByY7NYX-U2fWt58GbGBuX6XqtFWnkNPYI3E3qew0v0mUmNTHpAVHQAI2uc5iEmGsa1pfZ38arlgrgH-az6RZzj"/>
+<span class="text-label-sm">Omar H.</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">2d ago</span>
+</div>
+</div>
+<!-- Card -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-orange-50 text-orange-700 px-2 py-0.5 rounded-md font-bold">Commercial</span>
+<span class="material-symbols-outlined text-surface-variant group-hover:text-primary transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Dubai Marina Office</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">45.0 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk0hFdhaHE1ek_nWqZsOcKLVIcqZdmN740VeUikuArSC4lxIcRriMLHc_4rFbvlSeJKDPvHufCARC2QEz0sCmRAbgYhrOz5p_0vTP5rNk8GpiMwNrtL7-ofo4hoK4pECFs-dka5hHyBqLDktBQnzfUHdz_uTGf3X6mpDg-5PJU4uPxovZolNJy9AZMtjhJQ1ELV7fLwerYCZDdMxfSjQJYeIdIrqp1MtfQsAPGwyAaDb84oG0LCl9XR-tPrd3ybYkd5b7bhN09dDFQ"/>
+<span class="text-label-sm">Sarah J.</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">4d ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Site Survey -->
+<div class="kanban-column flex flex-col bg-surface-container-low rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Site Survey</h3>
+<span class="text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full">2</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_horiz">more_horiz</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1">
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-green-50 text-green-700 px-2 py-0.5 rounded-md font-bold">On-Site</span>
+<span class="material-symbols-outlined text-surface-variant" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Khalifa City Villa</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">18.2 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKTrJBZdv0zZp0n1l1QIASQc5-TnJS1UVZqLYEH0pqaWGxahIKfqkjUXwIbXrOyNIqrlLSMTUgEl-V7iDqtKuhLZz5o_P-O49k6jq946Lafxf6xItbVW18gRrqDd06A8d0AuqeBzot9kQXgAa-J2IlvbmOkwXTbw_UOBxRz6dbZ6voGHPc1Li_d1NAqfM-bFFeCcPrcfToxIvbZ-JGJTx8NHV3qWkfl34OqIdR4P8bpv7xr3mf5pdH4DLbiUbBpi4J2ZRA_i2-x7A5"/>
+<span class="text-label-sm">Zayed A.</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-error" data-icon="warning" style="font-size: 14px;">warning</span>
+<span class="text-[10px] font-bold text-error">Critical</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Plan Generated -->
+<div class="kanban-column flex flex-col bg-surface-container-low rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-purple-500"></span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Plan Generated</h3>
+<span class="text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full">3</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_horiz">more_horiz</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1">
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<img class="w-full h-24 object-cover rounded-lg mb-3" data-alt="A highly detailed 3D architectural rendering of a modern solar panel layout on a white minimalist villa roof. The lighting is crisp and cinematic, showcasing the precision of the installation under the bright Arabian sun. The image has a professional, clean corporate aesthetic with green and navy accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6kwTSfuk5yQAveXE5NJFOl_DTAZY7yjyIdgoWAoVlCue-zQqhXIHNO9l-QI1xwmNfoLF4YyIRkJuDEYSFqwMN2xLYwc-leZIntj_YKXEpGMdvjJ3FDTiM20U-hngLAFux1c3hFy3SRfq0bWwm0wd7saqgk16E7W8EaqROPhv5ZZz9_-astxYXOO0HcXHBffj5MLiOxASf-WMlTwHvEuAsTs6NMV9uVomSYyEXPAlFbX7CDUPl30yQsIdWrQyxvOlqXxizk_FWBonq"/>
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md font-bold">AI Review</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Palm Jumeirah E2</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">22.0 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg6WMQiHg8FxqTcVonWJgjrR7E6GFZeFy6DCvKaN9rU1_DMfi1zSNrDOwGfZiEAvGruYTtSlT9xeCeNFGv63-0KSe63xfmJQi9WG7gWZ8MRa4qJg6iER439z3-RTM2GqXy7SweWEM-Jx6PX4Fojnh_TfT9Mkxma5WmWccOOOvc_7aW_dgcaynnsqy6ma20SZRHGpoQJzNtwM1kES2MaBhas2kiv5jdGW9IkBC5UMW_msIpU6RnTpgn4ZYbRTpAztBw-aC6GgCn5QRL"/>
+<span class="text-label-sm">Layla K.</span>
+</div>
+<span class="text-[10px] font-bold text-primary">Ready</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Quoted -->
+<div class="kanban-column flex flex-col bg-surface-container-low rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Quoted</h3>
+<span class="text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full">5</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_horiz">more_horiz</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1">
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-secondary-container/20 text-on-secondary-container px-2 py-0.5 rounded-md font-bold">Sent</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Al Ain Warehouse</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">120.0 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK_H3-eDpfLBfYV4uCOWyhuOg_MwOMdkh-9G1lAi7qYsnunw_AgXtEaGcr--ymr4I2jRQhYM-UHwVKhui1tiPc8NeQ2jy9fbUyNVCh04fTcqZNd9FK9X6ix9fxTySH23qwmadOCkG3_QZyjowWsI5WGwapMQEJyR21uaULeHC86UxtscaRPiSy-N2N4-e6X_opVZKWPguC2rLFXw3uq7zUQ3jaHFvCKMkxrAKMH71zPM1ymEpOQGpqrAjvNzpWzXAmEx54dyfh7PIa"/>
+<span class="text-label-sm">Faisal M.</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">AED 145k</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Approved -->
+<div class="kanban-column flex flex-col bg-surface-container-low rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Approved</h3>
+<span class="text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full">2</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_horiz">more_horiz</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1">
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-green-100 text-green-800 px-2 py-0.5 rounded-md font-bold">Contract Signed</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Emirates Hills C4</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">30.5 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApak5FRFcgdEgMuC99wX8rO7qF2hckEtVzalzFlz6FGdzc94nvhIN3eGa7xZla5ZtpBcBq92kbzQtcbFLTn7FF6fmHBm3y88aO9RQT9KRtRn4_s_Eyu4GVAxmPuVAyHkjniHIqeQnPrHEA9w4sskhE78Q2j2vVcDKybg2UJZVqKqaNfFlwtMjYhPSnW93S5y2LifxxQT8FNtZIVzjGFT-yRI9SOp8_hni_MEn7bGHUgbH4VE1674arCEdEXYWXbyk0aaxS5uEElK-F"/>
+<span class="text-label-sm">Khadija R.</span>
+</div>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Scheduled -->
+<div class="kanban-column flex flex-col bg-surface-container-low rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Scheduled</h3>
+<span class="text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full">3</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_horiz">more_horiz</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1">
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant hover:border-primary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-cyan-50 text-cyan-700 px-2 py-0.5 rounded-md font-bold">Oct 24 - 26</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Mirdif Center</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">88.0 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7MYOc7IfojAnptxWYYorguchGUV-jgMkoilgEAJLbDSFVbrTWj7nAwrh-sZhz5eRgLqRwJC1PWmdVBlMCUnLh2n9PdY7f5xyrxCrlMyyP78PLOdtmDtQStCSW6XuohHYx3wVrm0MXYMVF19iVfmQCsvV_HStvcAdUZejgXA3FJppBX2u6k4D9K-aK7p378Hksa9HLQGx7vxIdOja9LeVtPsswcLLpSzQPlzFcQY8a__P2yND3kSGOUfK6raSf4SFWP7yZPXqgE-a3"/>
+<span class="text-label-sm">Team Alpha</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Installed -->
+<div class="kanban-column flex flex-col bg-surface-container-low rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-600"></span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Installed</h3>
+<span class="text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full">12</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_horiz">more_horiz</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1">
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant hover:border-primary transition-all cursor-pointer group opacity-80 hover:opacity-100">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-green-50 text-green-700 px-2 py-0.5 rounded-md font-bold">Success</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Downtown Dubai P1</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">15.0 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfjlbwQxbTcoQpG7SpeXbCT6cM2Zy5AD2Zj-CRSe4xkVie_g9j7udRVuurthpoEW99sQbZe1CCMNeAljxMuQ2gDjatKd4dWDr6Uwb0mqhOMgQot4bwspiakDTHMB3U6RK_9aZn8Gfybi3t5DDMz8UpiO22kGKf3evf15nwBnhekZpNk0vHyq9I7YEoQlyg2_wlzQeYPsJeEyqIlWSQt2O-JN2lcee7wK2ta9ZOqUnC4khKTuRavXkwy_m4LYpfECju6jGXGg7wMe3A"/>
+<span class="text-label-sm">Said Y.</span>
+</div>
+<span class="material-symbols-outlined text-green-600 text-sm" data-icon="verified">verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Maintenance -->
+<div class="kanban-column flex flex-col bg-surface-container-low rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-red-400"></span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Maintenance</h3>
+<span class="text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full">1</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_horiz">more_horiz</button>
+</div>
+<div class="space-y-3 overflow-y-auto pr-1">
+<div class="bg-white p-4 rounded-xl shadow-sm border border-error-container hover:border-error transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded-md font-bold">Degradation Alert</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Sharjah Ind. Area 4</h4>
+<div class="flex items-center gap-2 mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+<span class="text-label-sm">250.0 kWp</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="Technician" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1QM1D3fqbFokzc66Hm067v5cFbYRnEeq3S8aBImJgymgZ7ABu7bompJsZ566UfC4sjEtRZsqBTNOd2g4s-Ohv-US2X8b3_0RYqyFIDYnzZv1beIAYdl56DHwdAxYvxiEadqHD0KfmrZkHNEbVVMaZdZq33LzDOJ7KsRn5VXOWmpjxZ5-M_E9n4ywwW3n1qF64zU7s44FHhRoGRPIy_dSScOrobX5kgDdl5paUFj1T9itTucZ6qUVF3hSkP4cuUaYgg9tcefxuxJFW"/>
+<span class="text-label-sm">Tech Team 4</span>
+</div>
+<span class="material-symbols-outlined text-error text-sm animate-pulse" data-icon="error_outline">error_outline</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Interactive Logic -->
+<script>
+    // Subtle lift interaction for kanban cards
+    document.querySelectorAll('.bg-white.p-4').forEach(card => {
+      card.addEventListener('mousedown', () => {
+        card.style.transform = 'scale(0.98)';
+      });
+      card.addEventListener('mouseup', () => {
+        card.style.transform = 'scale(1)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'scale(1)';
+      });
+    });
+
+    // Mobile check - simple alert for demonstration (UI is primarily desktop fixed-fluid hybrid as per guidelines)
+    if (window.innerWidth < 768) {
+      console.log("Mobile layout would typically hide sidebar and show BottomNavBar. Desktop view active for Precision Utility focus.");
+    }
+  </script>
+</body></html>

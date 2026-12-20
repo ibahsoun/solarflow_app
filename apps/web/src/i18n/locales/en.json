@@ -1,0 +1,707 @@
+{
+  "app": {
+    "name": "SolarFlow",
+    "tagline": "Precision Utility"
+  },
+  "common": {
+    "language": "Language",
+    "english": "English",
+    "arabic": "العربية",
+    "loading": "Loading…",
+    "search": "Search"
+  },
+  "auth": {
+    "title": "Welcome back",
+    "subtitle": "Sign in to your SolarFlow workspace",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
+    "emailInvalid": "Enter a valid email address",
+    "password": "Password",
+    "passwordPlaceholder": "••••••••",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "invalidCredentials": "Invalid email or password",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "logout": "Log out",
+    "noAccount": "New to SolarFlow?",
+    "registerLink": "Create a company account",
+    "registerTitle": "Create your workspace",
+    "registerSubtitle": "Set up your company and your admin account",
+    "companyName": "Company name",
+    "companyNamePlaceholder": "e.g. Cedar Solar SARL",
+    "fullName": "Your name",
+    "fullNamePlaceholder": "Full name",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "createAccount": "Create account",
+    "creatingAccount": "Creating account…",
+    "emailTaken": "An account with this email already exists",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "inviteTitle": "Join {{company}}",
+    "inviteSubtitle": "You've been invited as {{role}}. Choose a password to finish setting up your account.",
+    "inviteJoin": "Join workspace",
+    "inviteJoining": "Joining…",
+    "inviteInvalidTitle": "This invite link isn't valid",
+    "inviteInvalidBody": "It may have expired or already been used. Ask your administrator for a new link.",
+    "inviteEmailTaken": "An account with this email already exists. Sign in instead.",
+    "backToSignIn": "Back to sign in"
+  },
+  "validation": {
+    "required": "This field is required"
+  },
+  "roles": {
+    "ADMIN": "Admin",
+    "SALES": "Sales",
+    "TECHNICIAN": "Technician"
+  },
+  "userStatus": {
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive"
+  },
+  "settings": {
+    "title": "Settings & AI Tuning",
+    "subtitle": "Company profile, AI pricing tuning and team access.",
+    "restricted": "Settings are available to administrators only.",
+    "saved": "Saved",
+    "save": "Save",
+    "discard": "Discard",
+    "profile": {
+      "title": "Company Profile",
+      "name": "Company name",
+      "vat": "VAT number",
+      "email": "Email",
+      "phone": "Phone",
+      "hq": "HQ address",
+      "currency": "Primary currency",
+      "rate": "USD → LBP exchange rate",
+      "rateHint": "Volatile — used for all dual-currency display.",
+      "logo": "Company logo",
+      "logoHint": "PNG or JPG. Uploads immediately.",
+      "logoSet": "Logo uploaded"
+    },
+    "tuning": {
+      "title": "AI Tuning Parameters",
+      "marginsTitle": "Pricing margins (markup %)",
+      "marginEconomy": "Economy",
+      "marginBalanced": "Balanced",
+      "marginPremium": "Premium",
+      "efficiency": "Efficiency threshold (performance ratio)",
+      "irradiance": "Irradiance adjustment",
+      "costsTitle": "Hardware costs (USD)",
+      "panelPerKw": "Panel cost / kW",
+      "inverterPerKw": "Inverter cost / kW",
+      "batteryPerKwh": "Battery cost / kWh",
+      "baseInstall": "Base install cost",
+      "panelWatt": "Panel wattage (W)",
+      "tariff": "Electricity tariff (USD/kWh)",
+      "note": "Changes apply to newly generated AI plans. Unset fields fall back to defaults."
+    },
+    "templates": {
+      "title": "Quotation Templates",
+      "note": "Quotations use the standard Solar System Proposal layout. Custom templates arrive in a later milestone."
+    },
+    "users": {
+      "title": "User Access Control",
+      "invite": "Invite Member",
+      "member": "Member",
+      "role": "Role",
+      "lastActive": "Last active",
+      "status": "Status",
+      "actions": "Actions",
+      "never": "Never",
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "invite": {
+      "title": "Invite member",
+      "name": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "create": "Generate invite link",
+      "emailExists": "A user with this email already exists.",
+      "linkReady": "The invite link for {{name}} is ready. Share it with them — they'll choose their own password.",
+      "link": "Invite link",
+      "linkHint": "The link works once and expires in 7 days.",
+      "copyLink": "Copy link",
+      "copied": "Copied!",
+      "done": "Done",
+      "pendingTitle": "Pending invites",
+      "expires": "Expires {{date}}",
+      "revoke": "Revoke"
+    }
+  },
+  "dashboard": {
+    "title": "Operations Overview",
+    "welcome": "Welcome, {{name}}",
+    "subtitle": "Operations Overview",
+    "signedInAs": "Signed in as",
+    "note": "Dashboard widgets are wired up in a later milestone.",
+    "stats": {
+      "totalClients": "Total Clients",
+      "activeQuotes": "Active Quotes",
+      "installed": "Installed",
+      "maintenance": "Maintenance",
+      "revenue": "Revenue",
+      "capacity": "Total Capacity"
+    },
+    "charts": {
+      "revenue": "Monthly Revenue Trends",
+      "velocity": "Installation Velocity",
+      "residential": "Residential",
+      "business": "Commercial",
+      "budget": "Budget Segments",
+      "packages": "Popular Configuration Packages"
+    },
+    "segment": {
+      "ENTERPRISE": "Enterprise",
+      "SME": "SME",
+      "RESIDENTIAL": "Residential"
+    },
+    "empty": {
+      "revenue": "No approved revenue yet.",
+      "velocity": "No installations completed yet.",
+      "budget": "No client budgets recorded yet.",
+      "packages": "No AI plans generated yet."
+    }
+  },
+  "placeholder": {
+    "comingSoon": "This screen arrives in a later milestone."
+  },
+  "clients": {
+    "title": "Client Management",
+    "subtitle": "Search, filter and manage your solar clients.",
+    "addNew": "Add New Client",
+    "export": "Export",
+    "searchPlaceholder": "Search by name, ref, phone or location…",
+    "empty": "No clients found",
+    "unassigned": "Unassigned",
+    "deleteConfirm": "Delete {{name}}? Records are soft-deleted and can be restored by an admin.",
+    "created": "Client created",
+    "updated": "Client updated",
+    "deleted": "Client deleted",
+    "tabs": { "all": "All", "residential": "Residential", "business": "Business" },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "location": "Location",
+      "locationPlaceholder": "Any location"
+    },
+    "col": {
+      "client": "Client",
+      "ref": "Ref",
+      "phone": "Phone",
+      "location": "Location",
+      "budget": "Budget",
+      "type": "Type",
+      "status": "Status",
+      "engineer": "Engineer"
+    }
+  },
+  "clientStatus": {
+    "LEAD": "Lead",
+    "SURVEY": "Survey",
+    "PLAN_GENERATED": "Plan Generated",
+    "QUOTED": "Quoted",
+    "APPROVED": "Approved",
+    "SCHEDULED": "Scheduled",
+    "INSTALLED": "Installed",
+    "MAINTENANCE": "Maintenance"
+  },
+  "propertyType": {
+    "RESIDENTIAL": "Residential",
+    "BUSINESS": "Business"
+  },
+  "survey": {
+    "newTitle": "New Client & Site Survey",
+    "editTitle": "Edit Client & Survey",
+    "back": "Back to clients",
+    "personal": "Personal Details",
+    "technical": "Technical Metrics",
+    "infra": "Infrastructure & Preferences",
+    "media": "Media & Documentation",
+    "name": "Full name",
+    "phone": "Phone",
+    "location": "Location",
+    "propertyType": "Property type",
+    "budget": "Budget (USD)",
+    "status": "Status",
+    "notes": "Notes",
+    "engineer": "Assigned engineer",
+    "monthlyBill": "Monthly bill (USD)",
+    "dailyUsage": "Daily usage (kWh)",
+    "roofArea": "Roof area (m²)",
+    "irradiance": "Solar irradiance (kWh/m²/day)",
+    "azimuth": "Roof azimuth (°)",
+    "gridHours": "Grid availability (h/day)",
+    "backupHours": "Desired backup (h)",
+    "generatorHours": "Generator usage (h/day)",
+    "batteryPref": "Battery backup preference",
+    "inverterPref": "Inverter preference",
+    "appliancesTitle": "Appliances",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "clientReadOnly": "Technicians can edit the survey but not client details.",
+    "draftSaved": "Draft saved",
+    "draftSaving": "Saving draft…",
+    "appliances": {
+      "ac": "Air conditioner",
+      "fridge": "Refrigerator",
+      "washer": "Washing machine",
+      "waterHeater": "Water heater",
+      "lighting": "Lighting",
+      "pump": "Water pump",
+      "tv": "TV / Electronics",
+      "oven": "Electric oven"
+    },
+    "battery": { "none": "No backup", "essential": "Essential loads", "whole": "Whole home" },
+    "inverter": { "string": "String inverter", "hybrid": "Hybrid", "micro": "Microinverters" },
+    "upload": {
+      "roof": "Roof photos",
+      "roofHint": "Up to 5 images (JPG, PNG, WebP)",
+      "panel": "Electrical panel / SLD",
+      "panelHint": "Panel photo or single-line diagram",
+      "saveFirst": "Save the client first to enable uploads",
+      "uploading": "Uploading…",
+      "uploadError": "Upload failed"
+    },
+    "insightTitle": "AI Capacity Insight",
+    "insightRecommended": "Recommended system",
+    "insightPanels": "{{count}} panels",
+    "insightDaily": "≈ {{kwh}} kWh/day generation",
+    "insightNeedData": "Add daily usage, roof area and irradiance for a live estimate.",
+    "insightNote": "Heuristic preview — the AI proposal (Milestone 5) refines this."
+  },
+  "aiPlans": {
+    "title": "AI Plan Comparison",
+    "list": {
+      "title": "AI Plans",
+      "subtitle": "Generated solar plans across all clients.",
+      "searchPlaceholder": "Search by client…",
+      "filterTier": "Tier",
+      "allTiers": "All tiers",
+      "empty": "No AI plans generated yet.",
+      "col": {
+        "client": "Client",
+        "tier": "Recommended tier",
+        "systemSize": "System size",
+        "estCost": "Est. cost",
+        "created": "Created"
+      }
+    },
+    "back": "Back to clients",
+    "summary": { "budget": "Budget", "usage": "Avg. daily usage", "roof": "Roof area", "irradiance": "Irradiance" },
+    "needSurvey": "Create a site survey for this client before generating plans.",
+    "goToSurvey": "Open survey",
+    "noPlans": "No AI plans generated yet.",
+    "generate": "Generate AI Proposal",
+    "regenerate": "Regenerate",
+    "generating": "Generating…",
+    "generateError": "Generation failed. Please try again.",
+    "recommended": "Recommended",
+    "viewerNote": "Technicians can view plans but cannot generate or edit them.",
+    "tier": { "ECONOMY": "Economy", "BALANCED": "Balanced", "PREMIUM": "Premium" },
+    "field": {
+      "systemSize": "System size (kW)",
+      "panels": "Panels",
+      "inverter": "Inverter (kW)",
+      "battery": "Battery (kWh)",
+      "payback": "Payback (years)",
+      "monthlySavings": "Monthly savings (USD)",
+      "totalCost": "Total investment (USD)"
+    },
+    "tenYearSavings": "10-year savings",
+    "features": "Features",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "select": "Select & Generate Quotation",
+    "selectStub": "Quotation generation arrives in Milestone 6.",
+    "env": {
+      "title": "Environmental Impact",
+      "co2": "CO₂ avoided / year",
+      "trees": "Trees planted equivalent",
+      "lifetime": "25-year CO₂ avoided",
+      "tons": "{{n}} t",
+      "treesUnit": "{{n}} trees"
+    },
+    "insights": {
+      "title": "AI Insights",
+      "draftNote": "AI output is a draft — review and edit every value before selecting.",
+      "notes": "Installation notes",
+      "warnings": "Warnings"
+    }
+  },
+  "quotation": {
+    "title": "Solar System Proposal",
+    "back": "Back to clients",
+    "number": "Quotation No.",
+    "validUntil": "Valid until",
+    "preparedFor": "Prepared for",
+    "projectDetails": "Project details",
+    "detail": { "system": "System size", "panels": "Panels", "inverter": "Inverter", "battery": "Battery" },
+    "items": {
+      "title": "Equipment & Services",
+      "description": "Description",
+      "category": "Category",
+      "qty": "Qty",
+      "unit": "Unit price",
+      "total": "Total",
+      "add": "Add line item",
+      "newItem": "New item"
+    },
+    "summary": {
+      "title": "Financial Summary",
+      "subtotal": "Subtotal",
+      "discount": "Eco-incentive discount",
+      "net": "Net",
+      "vatPercent": "VAT %",
+      "vatAmount": "VAT",
+      "final": "Final price"
+    },
+    "timeline": {
+      "title": "Proposed Timeline",
+      "survey": "Site survey",
+      "plan": "Plan & quotation",
+      "installation": "Installation",
+      "commissioning": "Commissioning"
+    },
+    "notes": { "title": "CRM Notes", "placeholder": "Internal notes about this proposal…" },
+    "actions": {
+      "exportPdf": "Export PDF",
+      "generating": "Generating…",
+      "sendWhatsapp": "Send via WhatsApp",
+      "sendEmail": "Send via Email"
+    },
+    "emailSent": "Email send logged (stub).",
+    "pdfError": "PDF generation failed. Is Supabase Storage configured?",
+    "sent": "Sent: {{channels}}"
+  },
+  "quotationStatus": {
+    "DRAFT": "Draft",
+    "SENT": "Sent",
+    "APPROVED": "Approved",
+    "REJECTED": "Rejected"
+  },
+  "surveyStatus": {
+    "DRAFT": "Draft",
+    "COMPLETE": "Complete"
+  },
+  "quotations": {
+    "title": "Quotations",
+    "subtitle": "All proposals across your clients.",
+    "searchPlaceholder": "Search by number or client…",
+    "filterStatus": "Status",
+    "allStatuses": "All statuses",
+    "empty": "No quotations yet.",
+    "col": {
+      "number": "Number",
+      "client": "Client",
+      "status": "Status",
+      "total": "Total",
+      "validUntil": "Valid until",
+      "created": "Created"
+    }
+  },
+  "siteSurveys": {
+    "title": "Site Surveys",
+    "subtitle": "All client site surveys and their status.",
+    "searchPlaceholder": "Search by client…",
+    "filterStatus": "Status",
+    "allStatuses": "All statuses",
+    "empty": "No site surveys yet.",
+    "col": {
+      "client": "Client",
+      "status": "Status",
+      "monthlyBill": "Monthly bill",
+      "roofArea": "Roof area",
+      "updated": "Last updated"
+    }
+  },
+  "inventoryCategory": {
+    "PANEL": "Panel",
+    "INVERTER": "Inverter",
+    "BATTERY": "Battery",
+    "CABLE": "Cable",
+    "STRUCTURE": "Structure",
+    "ACCESSORY": "Accessory"
+  },
+  "inventory": {
+    "title": "Inventory & Stock",
+    "subtitle": "Track stock levels, value and suppliers.",
+    "searchPlaceholder": "Search by name, SKU or brand…",
+    "addNew": "Add New Item",
+    "export": "Export",
+    "empty": "No inventory items found",
+    "noSupplier": "—",
+    "skuExists": "An item with this SKU already exists.",
+    "stats": {
+      "value": "Total Inventory Value",
+      "lowStock": "Low Stock Alerts",
+      "pending": "Pending Shipments",
+      "storage": "Storage Utilization"
+    },
+    "tabs": {
+      "all": "All",
+      "panels": "Solar Panels",
+      "inverters": "Inverters",
+      "batteries": "Batteries",
+      "accessories": "Accessories"
+    },
+    "col": {
+      "item": "Item",
+      "category": "Category",
+      "brand": "Brand",
+      "stock": "Stock level",
+      "cost": "Cost price",
+      "supplier": "Supplier",
+      "zone": "Zone"
+    },
+    "stockOf": "{{qty}} / min {{min}}",
+    "addTitle": "Add inventory item",
+    "editTitle": "Edit inventory item",
+    "field": {
+      "name": "Name",
+      "sku": "SKU",
+      "category": "Category",
+      "brand": "Brand",
+      "stockQty": "Stock quantity",
+      "minStock": "Min stock",
+      "costPrice": "Cost price (USD)",
+      "sellingPrice": "Selling price (USD)",
+      "capacity": "Capacity (per unit)",
+      "capacityHint": "kW for inverters, kWh for batteries, panels-per-unit for mounting/cabling. Used to size quotation quantities.",
+      "zone": "Warehouse zone",
+      "supplier": "Supplier",
+      "image": "Item image"
+    },
+    "imageHint": "PNG or JPG. Uploads immediately.",
+    "imageSaveFirst": "Save the item first to add an image.",
+    "imageSet": "Image uploaded",
+    "save": "Save",
+    "deleteConfirm": "Delete {{name}}? It will be soft-deleted and can be restored.",
+    "suppliers": {
+      "title": "Preferred Suppliers",
+      "add": "Add Supplier",
+      "addTitle": "Add supplier",
+      "empty": "No suppliers yet.",
+      "items": "{{n}} items",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "deleteConfirm": "Remove supplier {{name}}?"
+    }
+  },
+  "projects": {
+    "title": "Project Tracker",
+    "subtitle": "Drag projects across the pipeline to update their stage.",
+    "searchPlaceholder": "Search by client…",
+    "assignee": "Assignee",
+    "allAssignees": "All assignees",
+    "unassigned": "Unassigned",
+    "export": "Export",
+    "empty": "No projects",
+    "kwp": "{{n}} kWp",
+    "assignAria": "Assign technician",
+    "moveError": "Couldn't move the project — you may not have permission."
+  },
+  "projectStage": {
+    "LEAD": "Lead",
+    "SITE_SURVEY": "Site Survey",
+    "PLAN_GENERATED": "Plan Generated",
+    "QUOTATION_SENT": "Quotation Sent",
+    "APPROVED": "Approved",
+    "INSTALLATION_SCHEDULED": "Installation Scheduled",
+    "INSTALLED": "Installed",
+    "MAINTENANCE": "Maintenance"
+  },
+  "installation": {
+    "title": "Installation",
+    "back": "Back to projects",
+    "for": "Installation for {{name}}",
+    "none": "No installation scheduled yet.",
+    "schedule": "Schedule installation",
+    "technician": "Assigned technician",
+    "scheduledDate": "Scheduled date",
+    "status": "Status",
+    "notes": "Installation notes",
+    "notesPlaceholder": "Work performed, issues, sign-off…",
+    "photos": "Installation photos",
+    "photosHint": "JPG, PNG or WebP",
+    "saveNotes": "Save notes",
+    "complete": "Mark completed",
+    "completed": "Completed on {{date}}",
+    "viewerNote": "You don't have permission to edit this installation.",
+    "saveFirst": "Schedule the installation to enable photos."
+  },
+  "installationStatus": {
+    "SCHEDULED": "Scheduled",
+    "IN_PROGRESS": "In Progress",
+    "COMPLETED": "Completed"
+  },
+  "maintenance": {
+    "title": "Maintenance & Service",
+    "subtitle": "Monitor installed systems, warranties and service requests.",
+    "stats": {
+      "activeWarranties": "Active Warranties",
+      "pendingRepairs": "Pending Repairs",
+      "next7Days": "Next 7 Days"
+    },
+    "health": {
+      "title": "System Health Monitoring",
+      "empty": "No installed systems yet."
+    },
+    "col": {
+      "client": "Client",
+      "installDate": "Install date",
+      "lastService": "Last service",
+      "warranty": "Warranty",
+      "health": "Health",
+      "actions": "Actions"
+    },
+    "manage": "Manage",
+    "manageTitle": "Manage system — {{name}}",
+    "healthStatus": "Health status",
+    "techNotes": "Technician notes",
+    "addVisit": "Add service visit",
+    "visitDate": "Visit date",
+    "visitNotes": "Visit notes",
+    "logVisit": "Log visit",
+    "visits": "Service visits",
+    "noVisits": "No visits logged.",
+    "save": "Save",
+    "issues": {
+      "title": "Issue Reports",
+      "empty": "No issue reports.",
+      "new": "New Issue",
+      "newTitle": "Log an issue",
+      "client": "Client",
+      "issueTitle": "Title",
+      "description": "Description",
+      "priority": "Priority",
+      "create": "Create issue",
+      "respond": "Respond",
+      "respondTitle": "Respond to issue"
+    }
+  },
+  "healthStatus": {
+    "OPTIMIZED": "Optimized",
+    "ALERT": "Alert",
+    "CRITICAL": "Critical"
+  },
+  "warrantyStatus": {
+    "ACTIVE": "Active",
+    "EXPIRING": "Expiring",
+    "EXPIRED": "Expired",
+    "NONE": "None"
+  },
+  "complaintPriority": {
+    "LOW": "Low",
+    "MEDIUM": "Medium",
+    "URGENT": "Urgent"
+  },
+  "complaintStatus": {
+    "OPEN": "Open",
+    "IN_PROGRESS": "In Progress",
+    "RESOLVED": "Resolved"
+  },
+  "nav": {
+    "sectionMain": "Operations",
+    "sectionSystem": "System",
+    "dashboard": "Dashboard",
+    "clients": "Clients",
+    "siteSurveys": "Site Surveys",
+    "aiPlans": "AI Plans",
+    "quotations": "Quotations",
+    "projects": "Projects",
+    "maintenance": "Maintenance",
+    "inventory": "Inventory",
+    "settings": "Settings"
+  },
+  "topbar": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "searchPlaceholder": "Search clients, quotes, projects…",
+    "account": "Account",
+    "notifications": "Notifications"
+  },
+  "actions": {
+    "add": "Add",
+    "addClient": "Add New Client",
+    "export": "Export",
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "more": "More actions"
+  },
+  "table": {
+    "showing": "Showing {{from}}–{{to}} of {{total}}",
+    "empty": "No records to display",
+    "loading": "Loading data…",
+    "previous": "Previous",
+    "next": "Next",
+    "actions": "Actions"
+  },
+  "select": {
+    "placeholder": "Select…"
+  },
+  "input": {
+    "optional": "Optional"
+  },
+  "status": {
+    "installed": "Installed",
+    "survey": "Survey",
+    "lead": "Lead",
+    "pending": "Pending",
+    "approved": "Approved",
+    "quoted": "Quoted",
+    "scheduled": "Scheduled",
+    "maintenance": "Maintenance",
+    "critical": "Critical",
+    "urgent": "Urgent",
+    "optimized": "Optimized",
+    "alert": "Alert",
+    "lowStock": "Low Stock",
+    "inStock": "In Stock"
+  },
+  "showcase": {
+    "title": "Design System",
+    "subtitle": "Milestone 2 — reusable UI components built to the SolarFlow tokens.",
+    "buttons": "Buttons",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "ghost": "Ghost",
+    "default": "Default",
+    "hover": "Hover",
+    "disabled": "Disabled",
+    "loading": "Loading",
+    "iconButtons": "Icon buttons",
+    "inputs": "Inputs & Select",
+    "inputDefault": "Default input",
+    "inputFocusHint": "Focus me — green glow",
+    "inputDisabled": "Disabled input",
+    "inputError": "Input with error",
+    "errorMessage": "This field is required",
+    "cards": "Cards",
+    "card": "Card",
+    "interactiveCard": "Interactive card — hover to lift",
+    "statChips": "Status Chips",
+    "dataTable": "Data Table",
+    "pageHeader": "Page Header"
+  },
+  "demo": {
+    "clientsTitle": "Client Management",
+    "clientsSubtitle": "Search, filter and manage your solar clients.",
+    "colClient": "Client",
+    "colRef": "Ref",
+    "colLocation": "Location",
+    "colCapacity": "Capacity",
+    "colStatus": "Status"
+  }
+}

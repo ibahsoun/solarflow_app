@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SolarFlow CRM - Inventory &amp; Stock</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d8dadc; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #bfcaba; }
+        /* === SolarFlow UI uplift === */
+        body{background:radial-gradient(1100px 520px at 100% -8%,rgba(13,99,27,.06),transparent 60%),#f7f9fb!important}
+        aside h1{color:#a3f69c!important}
+        .shadow-sm{box-shadow:0 1px 2px rgba(16,24,20,.04),0 6px 18px -6px rgba(16,24,20,.10)!important}
+        .shadow-md{box-shadow:0 10px 28px -8px rgba(16,24,20,.14)!important}
+        .shadow-lg,.shadow-xl{box-shadow:0 18px 40px -12px rgba(13,99,27,.22)!important}
+        .bg-primary{background-image:linear-gradient(135deg,#127f28,#0a4d15)}
+        button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#eceef0",
+                      "surface-bright": "#f7f9fb",
+                      "inverse-primary": "#88d982",
+                      "surface-container-low": "#f2f4f6",
+                      "on-primary-container": "#cbffc2",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-secondary-fixed-variant": "#5c4300",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#005312",
+                      "background": "#f7f9fb",
+                      "primary-fixed-dim": "#88d982",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-surface": "#191c1e",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "on-tertiary-fixed": "#000767",
+                      "tertiary": "#434ca5",
+                      "surface-container-high": "#e6e8ea",
+                      "primary": "#0d631b",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#bdc2ff",
+                      "on-secondary-fixed": "#261a00",
+                      "secondary-container": "#fec330",
+                      "surface-tint": "#1b6d24",
+                      "tertiary-container": "#5c65c0",
+                      "on-tertiary-container": "#f1efff",
+                      "tertiary-fixed": "#e0e0ff",
+                      "secondary": "#795900",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#191c1e",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#ffdfa0",
+                      "inverse-surface": "#2d3133",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#f8bd2a",
+                      "on-surface-variant": "#40493d",
+                      "on-tertiary-fixed-variant": "#343d96",
+                      "primary-container": "#2e7d32",
+                      "outline-variant": "#bfcaba",
+                      "on-secondary-container": "#6f5100",
+                      "primary-fixed": "#a3f69c",
+                      "surface": "#f7f9fb",
+                      "on-primary-fixed": "#002204",
+                      "on-error-container": "#93000a",
+                      "outline": "#707a6c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.5rem",
+                      "lg": "0.625rem",
+                      "xl": "0.875rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding-mobile": "16px",
+                      "container-padding-desktop": "32px",
+                      "stack-xl": "40px",
+                      "stack-xs": "4px",
+                      "stack-sm": "8px",
+                      "stack-lg": "24px",
+                      "base": "8px",
+                      "stack-md": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "title-lg": ["IBM Plex Sans"],
+                      "body-lg": ["IBM Plex Sans"],
+                      "headline-md": ["IBM Plex Sans"],
+                      "body-md": ["IBM Plex Sans"],
+                      "label-md": ["IBM Plex Sans"],
+                      "headline-lg": ["IBM Plex Sans"],
+                      "display-lg": ["IBM Plex Sans"],
+                      "label-sm": ["IBM Plex Sans"],
+                      "headline-lg-mobile": ["IBM Plex Sans"]
+              },
+              "fontSize": {
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-gradient-to-b from-[#0d3a1b] to-[#121619] flex flex-col py-stack-lg z-50 overflow-y-auto">
+<div class="px-gutter mb-stack-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-fixed">SolarFlow</h1>
+<p class="font-label-md text-label-md text-surface-variant">Precision Utility</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">groups</span> Clients
+            </a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">architecture</span> Site Survey
+            </a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">psychology</span> AI Plan Generator
+            </a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">request_quote</span> Quotations
+            </a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">engineering</span> Project Tracker
+            </a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">build</span> Maintenance
+            </a>
+<a class="flex items-center px-gutter py-3 text-primary-fixed bg-primary-container/20 border-r-4 border-primary-fixed font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">settings</span> Settings
+            </a>
+</nav>
+<div class="mt-auto px-gutter pt-stack-lg border-t border-surface-variant/10">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded flex items-center justify-center font-label-md text-label-md hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined mr-2">add</span> New Project
+            </button>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center h-16 ml-[280px] px-gutter w-[calc(100%-280px)] bg-surface-container-lowest border-b border-outline-variant shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-stack-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-80 text-label-md focus:ring-2 focus:ring-primary/20" placeholder="Search inventory..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-lg">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all">
+<span class="material-symbols-outlined">language</span>
+</button>
+<div class="relative">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">Ahmed El-Sayed</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Operations Lead</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional headshot of a Middle Eastern male operations manager in his 40s wearing a clean business casual shirt. He is set against a brightly lit, professional corporate office background with soft bokeh. The lighting is warm and natural, creating an authoritative yet approachable and trustworthy professional appearance for a solar industry CRM profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPf38VPXmDoLspuY_H9VLFHfP7etbaZndkmgK3fQ-3X1yLPxgHGnBLvPOElotdV7nFHtsgUXQU8WTQrnjFC-at0VMIngafj3rpwDtqDgqLrek9Yp2BSf0e1GYeyYn0Q9nnchOWG_ShIKr_R-l9Aqb24lfLNyDl6g_jZas9_bjXkyHba-nvuArIaApfsaJzUk2Hh3RygoY-_U-7c32wdPw4hJzU948fVR4CZafz-RhuHky7w0SlmQh8CYKe5iwfftE08O-TWb0cTbld"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] p-gutter max-w-[1440px] mx-auto min-h-[calc(100vh-64px)]">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between mb-stack-lg gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Inventory &amp; Stock</h2>
+<nav class="flex gap-2 mt-stack-sm text-on-surface-variant font-label-sm text-label-sm">
+<span>Operations</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Inventory &amp; Stock</span>
+</nav>
+</div>
+<div class="flex gap-stack-sm">
+<button class="bg-surface-container-lowest border border-outline px-gutter py-2.5 rounded font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-all flex items-center">
+<span class="material-symbols-outlined mr-2">upload_file</span> Export Data
+                </button>
+<button class="bg-primary-container text-on-primary-container px-stack-lg py-2.5 rounded font-label-md text-label-md hover:bg-primary-container/90 transition-all flex items-center shadow-sm">
+<span class="material-symbols-outlined mr-2">add</span> Add New Item
+                </button>
+</div>
+</section>
+<!-- Stats Overview Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-stack-lg">
+<div class="bg-surface-container-lowest p-stack-lg rounded border border-outline-variant shadow-sm group hover:border-primary transition-colors">
+<div class="flex items-center justify-between mb-2">
+<p class="font-label-md text-label-md text-on-surface-variant">Total Inventory Value</p>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">$1,482,900.00</h3>
+<p class="text-label-sm font-label-sm text-primary mt-2 flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span> +12.4% from last month
+                </p>
+</div>
+<div class="bg-surface-container-lowest p-stack-lg rounded border border-outline-variant shadow-sm border-l-4 border-l-error">
+<div class="flex items-center justify-between mb-2">
+<p class="font-label-md text-label-md text-on-surface-variant">Low Stock Alerts</p>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">14 Items</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-2">Requires immediate reorder</p>
+</div>
+<div class="bg-surface-container-lowest p-stack-lg rounded border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="font-label-md text-label-md text-on-surface-variant">Pending Shipments</p>
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">08</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-2">Estimated arrival in 3 days</p>
+</div>
+<div class="bg-surface-container-lowest p-stack-lg rounded border border-outline-variant shadow-sm overflow-hidden relative">
+<div class="flex items-center justify-between mb-2 relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant">Storage Utilization</p>
+<span class="material-symbols-outlined text-tertiary">warehouse</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface relative z-10">84.2%</h3>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-4 relative z-10">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 84%;"></div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5">
+<span class="material-symbols-outlined text-[120px]">inventory</span>
+</div>
+</div>
+</section>
+<!-- Inventory Filters & Tabs -->
+<section class="bg-surface-container-lowest rounded-t-xl border-x border-t border-outline-variant p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+<button class="px-gutter py-2 rounded-md font-label-md text-label-md bg-surface-container-lowest shadow-sm text-primary font-bold">All Items</button>
+<button class="px-gutter py-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-all">Solar Panels</button>
+<button class="px-gutter py-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-all">Inverters</button>
+<button class="px-gutter py-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-all">Batteries</button>
+<button class="px-gutter py-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-all">Accessories</button>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container-low"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container-low"><span class="material-symbols-outlined">sort</span></button>
+</div>
+</section>
+<!-- High Density Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant overflow-hidden rounded-b-xl shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-inverse-surface text-on-primary-fixed border-b border-outline-variant">
+<th class="px-gutter py-4 font-label-md text-label-md">Item Name</th>
+<th class="px-gutter py-4 font-label-md text-label-md">Category</th>
+<th class="px-gutter py-4 font-label-md text-label-md">Brand</th>
+<th class="px-gutter py-4 font-label-md text-label-md">Stock Level</th>
+<th class="px-gutter py-4 font-label-md text-label-md">Cost Price</th>
+<th class="px-gutter py-4 font-label-md text-label-md">Supplier</th>
+<th class="px-gutter py-4 font-label-md text-label-md">Warehouse</th>
+<th class="px-gutter py-4 font-label-md text-label-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1: Low Stock Example -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up high-detail photography of a high-efficiency monocrystalline solar panel surface. The blue-black cells are arranged in a precise grid with metallic interconnecting lines visible. The lighting is crisp and bright, showing the texture of the tempered glass. The aesthetic is clean, professional, and industrial-modern, fitting a premium solar energy management dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfC8DsxcBSLUS0sD_4ocPYmlN2mf_1I5VBIdHUx9KlroL3SkCZefWlHEhCdu32nL86OnpSAIhb77o-8ewbTSZL5z32ttrXUZnMF9Xwpl-4ZD9oDCayfwajpUxNcnaDBcK2EBuiUmvMpJ9G0-7YcNPPXD2hS3wAU7_mrEuWPIrpF4O1UzIkynsJ04wttgvg5913wbI6TNWTbRs3RGWzSuTXV8MUghdB2y8zywKoPzl8zKr9ZDP-Ompj1N92Y5ULvQUtSFIHNQ72pqP9"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">SunPower Maxeon 6</p>
+<p class="text-[11px] text-on-surface-variant font-mono">SKU: SP-MX6-425W</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4"><span class="px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm">Solar Panels</span></td>
+<td class="px-gutter py-4 font-label-md text-label-md">SunPower Corp</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col gap-1 w-32">
+<div class="flex justify-between text-label-sm font-label-sm text-error font-bold">
+<span>12 units</span>
+<span>Min 50</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full">
+<div class="bg-error h-1.5 rounded-full" style="width: 24%;"></div>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4 font-label-md text-label-md font-mono">$245.00</td>
+<td class="px-gutter py-4">
+<button class="flex items-center text-primary hover:underline font-label-md text-label-md">
+                                    Vertex Global <span class="material-symbols-outlined text-[16px] ml-1">open_in_new</span>
+</button>
+</td>
+<td class="px-gutter py-4 text-label-sm font-label-sm text-on-surface-variant">Zone A-12, Dubai South</td>
+<td class="px-gutter py-4 text-right">
+<button class="bg-error-container text-on-error-container px-3 py-1.5 rounded font-label-sm text-label-sm hover:opacity-80 transition-all font-bold">Reorder</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A studio photograph of a modern, sleek wall-mounted smart solar inverter with a digital display showing energy flow metrics. The housing is matte white with clean industrial design lines. The background is a soft neutral grey, creating a high-end technological product look. Lighting is soft and professional, highlighting the product's high-tech features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCanISA3jCHU34cWsGz6eB2cPbII1Bekh8dhyOwZkSXbDbxqmjuNvV-jKNWmgCLKlbFltP1Ll8iktAYPoMWVePTR6Wf6booSjy5oKwX1TMlft96hmPMiYgEMZo9und_pI9reKg35EKCz7-4xvhvSpJ3sPUM5ix05K5nQDR1kCMejw5Je3R0LUop3gdMATmoC9_JGMH-_MbjXcFZhevTFLA4sxrJZ1DNDFPOYCEzs_n5eghPKe9MhJi2qQNnzV5nOB0zY2V5M5kCFHHH"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Huawei SUN2000-5KTL</p>
+<p class="text-[11px] text-on-surface-variant font-mono">SKU: HW-S2K-5K</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4"><span class="px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm">Inverters</span></td>
+<td class="px-gutter py-4 font-label-md text-label-md">Huawei Solar</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col gap-1 w-32">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>84 units</span>
+<span>Min 20</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4 font-label-md text-label-md font-mono">$890.00</td>
+<td class="px-gutter py-4">
+<button class="flex items-center text-primary hover:underline font-label-md text-label-md">
+                                    TechSource ME <span class="material-symbols-outlined text-[16px] ml-1">open_in_new</span>
+</button>
+</td>
+<td class="px-gutter py-4 text-label-sm font-label-sm text-on-surface-variant">Zone C-04, Jebel Ali</td>
+<td class="px-gutter py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Detailed macro shot of a lithium-ion battery storage unit for home energy systems. The unit has a minimalist brushed metal casing with LED indicator lights glowing green. The scene is clean and futuristic, representing modern energy storage solutions. Lighting is crisp and cool-toned to emphasize reliability and high-tech efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFT9zJnNCfnmv12BMZHUGVEFQJN7vIG_MWtN31GrfVfvwbEq_2if9ayyYOOSKzzrHgQQfjhLnaOwWkbyRKvLLYjAFDBoOskzhF4oh8dzsGyTstyW_Fbz00yhAFxrCHWtR7ZwTWOnwJPjh9_Ojy62IFnE06cXWbWZoY4fz3fTNhN8Ek5nItNi6ZmAcbC6cB0E39z0WOwuKfvwaGhp5i3asB2nQ_RXLlY2haALiZ7cjZMe5hyjUnAPVuhRUCQtqtX3cIbx-2vmptdu1_"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Tesla Powerwall 2.0</p>
+<p class="text-[11px] text-on-surface-variant font-mono">SKU: TS-PW2-13</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4"><span class="px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm">Batteries</span></td>
+<td class="px-gutter py-4 font-label-md text-label-md">Tesla Energy</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col gap-1 w-32">
+<div class="flex justify-between text-label-sm font-label-sm text-secondary-fixed-dim font-bold">
+<span>15 units</span>
+<span>Min 10</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full">
+<div class="bg-secondary-container h-1.5 rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4 font-label-md text-label-md font-mono">$5,200.00</td>
+<td class="px-gutter py-4">
+<button class="flex items-center text-primary hover:underline font-label-md text-label-md">
+                                    Direct Solar <span class="material-symbols-outlined text-[16px] ml-1">open_in_new</span>
+</button>
+</td>
+<td class="px-gutter py-4 text-label-sm font-label-sm text-on-surface-variant">Zone B-09, Dubai South</td>
+<td class="px-gutter py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Collection of industrial-grade heavy duty solar mounting brackets and aluminum rails. The items are neatly organized on a workbench. The metal has a high-quality anodized finish. Professional studio lighting highlights the structural strength and engineering quality of the hardware. The aesthetic is clean and industrial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjQsOIDLIP6N_P8xAgHJX9qTZSjsvv5yPDAVI-AtfGJVr7nm4eVGXibBmopby8GD9dGUTgfcaEwASZpiYIfdDwh0O7kzFxnRENG_wD0aMMWE7VR_WtJA7FqgMNX5dJE1b63RjlALfAKWbtAZRwoBky08i-CHYK61YmbJ4OTaWsJzuxrmAsfu7_QMo4OX24G9PnuRDoZY28j4889jwEV0mGnMuYhV86fBHe_KzK_ygsNcd_7QXYIhcGVAQsmsN9B0WqAV9XPJRGsZoi"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Universal Rail Mount (4m)</p>
+<p class="text-[11px] text-on-surface-variant font-mono">SKU: ACC-RL-04</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4"><span class="px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm">Accessories</span></td>
+<td class="px-gutter py-4 font-label-md text-label-md">Clenergy ME</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col gap-1 w-32">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>412 units</span>
+<span>Min 100</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 95%;"></div>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4 font-label-md text-label-md font-mono">$42.00</td>
+<td class="px-gutter py-4">
+<button class="flex items-center text-primary hover:underline font-label-md text-label-md">
+                                    Gulf Hardware <span class="material-symbols-outlined text-[16px] ml-1">open_in_new</span>
+</button>
+</td>
+<td class="px-gutter py-4 text-label-sm font-label-sm text-on-surface-variant">Zone D-22, Sharjah Ind.</td>
+<td class="px-gutter py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-gutter py-4 flex items-center justify-between border-t border-outline-variant bg-surface-container-low">
+<p class="text-label-sm font-label-sm text-on-surface-variant">Showing 1 to 4 of 148 items</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container-lowest disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-4 py-1.5 border border-primary text-primary font-bold rounded bg-surface-container-lowest text-label-sm">1</button>
+<button class="px-4 py-1.5 border border-outline-variant rounded hover:bg-surface-container-lowest text-label-sm">2</button>
+<button class="px-4 py-1.5 border border-outline-variant rounded hover:bg-surface-container-lowest text-label-sm">3</button>
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Supplier Quick-View Drawer / Side Panels Simulation -->
+<section class="mt-stack-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<div class="lg:col-span-2 bg-surface-container-lowest p-stack-lg rounded border border-outline-variant shadow-sm">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-stack-md flex items-center">
+<span class="material-symbols-outlined mr-2">verified_user</span> Preferred Suppliers Contact
+                </h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="p-4 rounded-lg bg-surface-bright border border-outline-variant flex items-start gap-4">
+<div class="w-12 h-12 bg-primary-fixed rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed">factory</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Vertex Global Logistics</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">contact@vertexglobal.ae</p>
+<div class="mt-2 flex gap-2">
+<button class="text-primary font-bold text-[12px] flex items-center hover:opacity-80">
+<span class="material-symbols-outlined text-[14px] mr-1">call</span> Call Now
+                                </button>
+<button class="text-primary font-bold text-[12px] flex items-center hover:opacity-80">
+<span class="material-symbols-outlined text-[14px] mr-1">mail</span> Message
+                                </button>
+</div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-bright border border-outline-variant flex items-start gap-4">
+<div class="w-12 h-12 bg-secondary-fixed rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed">electric_bolt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">TechSource Middle East</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">orders@techsourceme.com</p>
+<div class="mt-2 flex gap-2">
+<button class="text-primary font-bold text-[12px] flex items-center hover:opacity-80">
+<span class="material-symbols-outlined text-[14px] mr-1">call</span> Call Now
+                                </button>
+<button class="text-primary font-bold text-[12px] flex items-center hover:opacity-80">
+<span class="material-symbols-outlined text-[14px] mr-1">mail</span> Message
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-stack-lg rounded border border-primary-fixed/20 shadow-lg text-on-primary-container relative overflow-hidden flex flex-col justify-between">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-primary/70 mb-1">Upcoming Maintenance</p>
+<h4 class="font-title-lg text-title-lg font-bold mb-4">Stock Audit Scheduled</h4>
+<p class="text-label-sm font-label-sm opacity-90 leading-relaxed">
+                        A full warehouse audit for Dubai South (Zone A &amp; B) is scheduled for Sunday, Oct 15th. All stock transfers will be locked between 08:00 and 12:00.
+                    </p>
+</div>
+<button class="mt-stack-lg bg-on-primary-container text-primary font-bold py-2 rounded-lg text-label-md hover:brightness-110 active:scale-95 transition-all z-10">
+                    View Audit Checklist
+                </button>
+<div class="absolute -right-10 -top-10 opacity-10">
+<span class="material-symbols-outlined text-[200px]">assignment_turned_in</span>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB for Quick Actions -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-secondary-container text-on-secondary-container rounded-full shadow-xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all z-50 group">
+<span class="material-symbols-outlined text-[32px]">qr_code_scanner</span>
+<span class="absolute right-20 bg-inverse-surface text-on-primary-fixed px-4 py-2 rounded text-label-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Scan Item</span>
+</button>
+<script>
+        // Micro-interactions and simple state handling
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Not preventing default to allow real navigation if links were real
+                if (link.textContent.trim() !== 'Inventory') {
+                    // Update active state visualization for demo
+                    document.querySelector('nav a.text-primary-fixed').classList.remove('text-primary-fixed', 'bg-primary-container/20', 'border-r-4', 'border-primary-fixed');
+                    document.querySelector('nav a.text-primary-fixed').classList.add('text-surface-variant');
+                }
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-105');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-105');
+        });
+    </script>
+</body></html>

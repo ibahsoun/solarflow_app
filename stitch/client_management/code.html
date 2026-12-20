@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clients | SolarFlow CRM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#0d631b",
+                        "on-primary-fixed": "#002204",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-container": "#2e7d32",
+                        "inverse-primary": "#88d982",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#1b6d24",
+                        "outline": "#707a6c",
+                        "on-primary-container": "#cbffc2",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#000767",
+                        "surface-container": "#eceef0",
+                        "surface-dim": "#d8dadc",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-container": "#6f5100",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#5c65c0",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#fec330",
+                        "on-surface-variant": "#40493d",
+                        "primary-fixed-dim": "#88d982",
+                        "tertiary-fixed": "#e0e0ff",
+                        "on-tertiary-fixed-variant": "#343d96",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed-dim": "#f8bd2a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-secondary-fixed": "#261a00",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3e5",
+                        "secondary": "#795900",
+                        "on-tertiary-container": "#f1efff",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed": "#a3f69c",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed": "#ffdfa0",
+                        "tertiary-fixed-dim": "#bdc2ff",
+                        "outline-variant": "#bfcaba",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#434ca5",
+                        "on-secondary-fixed-variant": "#5c4300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.625rem",
+                        "xl": "0.875rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xs": "4px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "stack-xl": "40px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-padding-desktop": "32px",
+                        "container-padding-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["IBM Plex Sans"],
+                        "title-lg": ["IBM Plex Sans"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "headline-lg-mobile": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "body-md": ["IBM Plex Sans"],
+                        "label-sm": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* === SolarFlow UI uplift === */
+        body{background:radial-gradient(1100px 520px at 100% -8%,rgba(13,99,27,.06),transparent 60%),#f7f9fb!important}
+        aside h1{color:#a3f69c!important}
+        .shadow-sm{box-shadow:0 1px 2px rgba(16,24,20,.04),0 6px 18px -6px rgba(16,24,20,.10)!important}
+        .shadow-md{box-shadow:0 10px 28px -8px rgba(16,24,20,.14)!important}
+        .shadow-lg,.shadow-xl{box-shadow:0 18px 40px -12px rgba(13,99,27,.22)!important}
+        .bg-primary{background-image:linear-gradient(135deg,#127f28,#0a4d15)}
+        button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-gradient-to-b from-[#0d3a1b] to-[#121619] flex flex-col py-stack-lg z-50">
+<div class="px-gutter mb-stack-xl flex items-center gap-stack-md">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-fixed leading-none">SolarFlow</h1>
+<p class="font-label-sm text-label-sm text-surface-variant opacity-70">Precision Utility</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-stack-md space-y-1 custom-scrollbar">
+<!-- Active State: Clients -->
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-primary-fixed bg-primary-container/20 border-r-4 border-primary-fixed active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-label-md text-label-md">Site Survey</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">AI Plan Generator</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="request_quote">request_quote</span>
+<span class="font-label-md text-label-md">Quotations</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="engineering">engineering</span>
+<span class="font-label-md text-label-md">Project Tracker</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-md rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-gutter pt-stack-lg">
+<button class="w-full bg-primary text-on-primary py-stack-md rounded-lg font-label-md text-label-md shadow-sm hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Project
+            </button>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-0 h-16 ml-[280px] bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-gutter w-[calc(100%-280px)] z-40 shadow-sm">
+<div class="flex items-center gap-stack-md flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 font-body-md text-body-md focus:ring-2 focus:ring-primary/20" placeholder="Search clients, projects, or locations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-lg">
+<div class="flex items-center gap-stack-md">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all active:opacity-80 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3 cursor-pointer hover:bg-surface-container-low p-1 rounded-lg transition-all active:opacity-80">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface leading-none">Ahmad Mansour</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Regional Manager</p>
+</div>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container" data-alt="Professional headshot of a Middle Eastern male executive in a sharp business suit, looking confident and approachable. The lighting is soft and directional, typical of high-end corporate photography, with a clean and neutral office interior blurred in the background. The overall aesthetic is professional, modern, and aligned with a precision utility brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBzi-jJpywvADmJ6vmhDh05iqkpWZzmPwCIxc8xa_eVva78XJdctmULUsmddFr838PNC9sj1ZvEdwyyuwrf2d-H-Vff3V_Ao1eYEzQEDYlMPeUroGIdTxdKa3eC333HDSpV-90odNlOMSapMx39t9JIHD4r862hyGyKPBo7iIfyoTXRTdNzXuhcjDyLYIjbQCdGz7gpgCAycRNbPxzqoTBXJkgDg5A4H1X7WCp1Ln3iMUBriyXsz-lyRCAknyWS9Xv1GRaMaRmSkwa"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-16 min-h-screen bg-background">
+<div class="p-stack-xl max-w-[1440px] mx-auto">
+<!-- Page Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-lg mb-stack-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-xs">Client Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Centralized database for leads, ongoing surveys, and installed residential/commercial solar units.</p>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface px-stack-lg py-stack-md rounded font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export List
+                    </button>
+<button class="bg-primary text-on-primary px-stack-lg py-stack-md rounded font-label-md text-label-md flex items-center gap-2 shadow-sm hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                        Add New Client
+                    </button>
+</div>
+</div>
+<!-- Dashboard Stats Bento (Subtle Highlight) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg mb-stack-xl">
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant/50 shadow-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Total Clients</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-[32px] leading-none font-bold text-on-surface">1,284</span>
+<span class="text-primary font-label-sm text-label-sm flex items-center">+12% <span class="material-symbols-outlined text-[16px]">trending_up</span></span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant/50 shadow-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Pending Surveys</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-[32px] leading-none font-bold text-on-surface">42</span>
+<span class="text-secondary font-label-sm text-label-sm">Requires Attention</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant/50 shadow-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Active Installations</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-[32px] leading-none font-bold text-on-surface">18</span>
+<span class="text-primary font-label-sm text-label-sm flex items-center">In Progress</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant/50 shadow-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Total Budget Value</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-[32px] leading-none font-bold text-on-surface">$4.2M</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Projected Q3</span>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<!-- Table Controls -->
+<div class="p-stack-lg border-b border-outline-variant flex flex-wrap items-center justify-between gap-stack-lg bg-surface-container-low/30">
+<div class="flex items-center gap-stack-md">
+<div class="bg-white border border-outline-variant rounded-lg flex p-1">
+<button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded font-label-md text-label-md">All Clients</button>
+<button class="px-4 py-1.5 text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors rounded">Residential</button>
+<button class="px-4 py-1.5 text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors rounded">Business</button>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<select class="bg-white border border-outline-variant rounded-lg px-4 py-2 font-label-md text-label-md focus:ring-primary focus:border-primary">
+<option>Status: All</option>
+<option>Lead</option>
+<option>Survey</option>
+<option>Installed</option>
+</select>
+<select class="bg-white border border-outline-variant rounded-lg px-4 py-2 font-label-md text-label-md focus:ring-primary focus:border-primary">
+<option>Location: All</option>
+<option>Beirut</option>
+<option>Tripoli</option>
+<option>Sidon</option>
+</select>
+</div>
+</div>
+<!-- Responsive Table Wrapper -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-inverse-surface text-on-primary border-b border-outline">
+<th class="px-gutter py-4 font-label-md text-label-md uppercase tracking-wider sticky left-0 bg-inverse-surface">Client Name</th>
+<th class="px-6 py-4 font-label-md text-label-md uppercase tracking-wider">Phone</th>
+<th class="px-6 py-4 font-label-md text-label-md uppercase tracking-wider">Location</th>
+<th class="px-6 py-4 font-label-md text-label-md uppercase tracking-wider">Budget ($)</th>
+<th class="px-6 py-4 font-label-md text-label-md uppercase tracking-wider">Property</th>
+<th class="px-6 py-4 font-label-md text-label-md uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md uppercase tracking-wider">Assigned Engineer</th>
+<th class="px-gutter py-4 font-label-md text-label-md uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-gutter py-5 sticky left-0 bg-white group-hover:bg-primary/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary font-bold">KH</div>
+<div>
+<p class="font-title-lg text-[16px] text-on-surface font-semibold">Karim Hamdan</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Ref: SF-2024-001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">+961 03 123 456</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+<span class="font-body-md text-body-md text-on-surface">Beirut</span>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface font-semibold">$12,500</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface">Home</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full font-label-sm text-label-sm font-semibold flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 bg-blue-700 rounded-full"></span> Survey
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<img alt="Engineer" class="w-6 h-6 rounded-full" data-alt="A close-up portrait of a professional solar engineer in a high-visibility vest, wearing a safety helmet, with a focused and technical expression. The lighting is bright and clear, emphasizing professionalism and expertise in a modern industrial setting. The background shows solar panel arrays under a bright, clear sky, reinforcing the sustainable energy theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKoVu4ylWRJYb2I3nXNzxm_K65qtpmExPbzczbx-hvfAehUUt0h1I6lDQR0MCvmyxv13rrD9va-LGra9QUV2fZifiPU79lcrqM4BhvUsmHW44PQNlRVWMzgfbnLzdohjlgooag_5DdVIrahFy_E1zyy4_GI2n0GayKUrgW7RBZ-KO3pvM75idulSvWFnyO0LeCf0OkDVbK15tjw0590NfoiY5AFXmNxw4VOBzffrl4rvG8YSBHS537rSVRrEYbIGrOcjcW0K1uMjBl"/>
+<span class="font-label-md text-label-md">Eng. Omar Z.</span>
+</div>
+</td>
+<td class="px-gutter py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="bg-primary-container text-on-primary-container p-2 rounded-lg hover:brightness-110 shadow-sm transition-all" title="Generate AI Plan">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</button>
+<button class="bg-surface-container-highest p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="bg-surface-container-highest p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-gutter py-5 sticky left-0 bg-white group-hover:bg-primary/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">LL</div>
+<div>
+<p class="font-title-lg text-[16px] text-on-surface font-semibold">Layal Logistics</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Ref: SF-2024-042</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">+961 06 987 321</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+<span class="font-body-md text-body-md text-on-surface">Tripoli</span>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface font-semibold">$85,000</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface">Business</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full font-label-sm text-label-sm font-semibold flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 bg-green-700 rounded-full"></span> Installed
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<img alt="Engineer" class="w-6 h-6 rounded-full" data-alt="A portrait of a female professional energy consultant holding a tablet, standing in front of a modern solar farm. She is dressed in business casual attire with a professional and friendly smile. The lighting is golden hour, casting a warm, sustainable glow across the scene, symbolizing growth and efficiency in the renewable energy sector." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWpw7ajb-CbOqOcR8uvoirWES15xUUE_pMneYaVgOKANVo3rEnZB_0ETahstASs2TuLp58kkMa7oK9Hd3lu0-v7O8kuBUvTuoTp-z8o5I_AAVgbYcdw2-zCJ0-cvOV_4_Xctvi0edmtk3yNDX4IUgLGGmx4ggimIPP_5RT0L3qKfOURKFi-01QJT0AON4wgVmc4lnRV3_p8I11zVibVAl5tSPYAWX9Cc4pRVtiYvCkH7xHpJ4waHB4kkN4u7TpR_R4STd4mYCe6hqj"/>
+<span class="font-label-md text-label-md">Eng. Sara F.</span>
+</div>
+</td>
+<td class="px-gutter py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="bg-primary-container text-on-primary-container p-2 rounded-lg hover:brightness-110 shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</button>
+<button class="bg-surface-container-highest p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="bg-surface-container-highest p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-gutter py-5 sticky left-0 bg-white group-hover:bg-primary/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary font-bold">RM</div>
+<div>
+<p class="font-title-lg text-[16px] text-on-surface font-semibold">Rami Moussa</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Ref: SF-2024-089</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">+961 71 555 999</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+<span class="font-body-md text-body-md text-on-surface">Byblos</span>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface font-semibold">$5,200</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface">Home</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full font-label-sm text-label-sm font-semibold flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 bg-orange-700 rounded-full"></span> Lead
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<span class="text-on-surface-variant font-label-md text-label-md italic">Unassigned</span>
+</td>
+<td class="px-gutter py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-1.5 rounded-lg flex items-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+                                            Generate AI Plan
+                                        </button>
+<button class="bg-surface-container-highest p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="bg-surface-container-highest p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- More rows for visual density -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-gutter py-5 sticky left-0 bg-white group-hover:bg-primary/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary font-bold">SA</div>
+<div>
+<p class="font-title-lg text-[16px] text-on-surface font-semibold">Sidon Agri-Center</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Ref: SF-2024-112</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">+961 07 444 222</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+<span class="font-body-md text-body-md text-on-surface">Sidon</span>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface font-semibold">$156,000</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface">Business</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full font-label-sm text-label-sm font-semibold flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 bg-blue-700 rounded-full"></span> Survey
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<img alt="Engineer" class="w-6 h-6 rounded-full" data-alt="A male electrical engineer with a warm, friendly face, wearing a professional uniform with the logo visible. He is holding blueprints against a background of an urban development site. The lighting is bright and natural, suggesting an active working environment and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_01xhl2593kt316hpBmBEkZSyGm0MYokcnTM2Ps0t_i551rX4ucXgRBpDgXwgxw5hS1nSMt8I6EB29MM6cRtgxFzk8udxbSjJo6HjUyEx8K_wElG1QHQvXBqQG-tiTLExlgpUdYk4jdjDkSEfWlmUM7mxXcWwGZq7PHE58AKs9WwRl91XPfCjqmwEgj8NthWWZxF_q8qwsgpM1eu2ebkVccMZpVXKQ2pHXymsgtJKylX9-YFDfWJrp_6zYq7kwKxbf9S7cWcYhW8T"/>
+<span class="font-label-md text-label-md">Eng. Khaled M.</span>
+</div>
+</td>
+<td class="px-gutter py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="bg-primary-container text-on-primary-container p-2 rounded-lg hover:brightness-110 shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</button>
+<button class="bg-surface-container-highest p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="bg-surface-container-highest p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-gutter py-stack-lg border-t border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<p class="font-label-md text-label-md text-on-surface-variant">Showing 1 to 10 of 1,284 clients</p>
+<div class="flex items-center gap-1">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface font-label-md text-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface font-label-md text-label-md">3</button>
+<span class="px-2 text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface font-label-md text-label-md">129</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction: Table Row Highlight and AI Ripple effect -->
+<script>
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateY(-1px)';
+                row.style.boxShadow = '0 4px 12px rgba(0,0,0,0.05)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateY(0)';
+                row.style.boxShadow = 'none';
+            });
+        });
+
+        // Simple feedback for AI plan button
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerText.includes('Generate AI Plan') || btn.querySelector('[data-icon="psychology"]')) {
+                btn.addEventListener('click', () => {
+                    const originalContent = btn.innerHTML;
+                    btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Generating...';
+                    btn.disabled = true;
+                    btn.style.opacity = '0.7';
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Plan Ready';
+                        btn.classList.replace('bg-primary', 'bg-tertiary');
+                        btn.classList.replace('bg-primary-container', 'bg-tertiary-container');
+                        
+                        setTimeout(() => {
+                            btn.innerHTML = originalContent;
+                            btn.disabled = false;
+                            btn.style.opacity = '1';
+                            btn.classList.remove('bg-tertiary', 'bg-tertiary-container');
+                        }, 2000);
+                    }, 1500);
+                });
+            }
+        });
+    </script>
+</body></html>

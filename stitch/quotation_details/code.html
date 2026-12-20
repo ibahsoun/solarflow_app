@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SolarFlow CRM - Quotation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e6e8ea",
+                    "primary": "#0d631b",
+                    "on-primary-fixed": "#002204",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-container": "#2e7d32",
+                    "inverse-primary": "#88d982",
+                    "on-background": "#191c1e",
+                    "surface-tint": "#1b6d24",
+                    "outline": "#707a6c",
+                    "on-primary-container": "#cbffc2",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#000767",
+                    "surface-container": "#eceef0",
+                    "surface-dim": "#d8dadc",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-container": "#6f5100",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#5c65c0",
+                    "inverse-surface": "#2d3133",
+                    "background": "#f7f9fb",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#fec330",
+                    "on-surface-variant": "#40493d",
+                    "primary-fixed-dim": "#88d982",
+                    "tertiary-fixed": "#e0e0ff",
+                    "on-tertiary-fixed-variant": "#343d96",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary-fixed-dim": "#f8bd2a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#005312",
+                    "on-secondary-fixed": "#261a00",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e0e3e5",
+                    "secondary": "#795900",
+                    "on-tertiary-container": "#f1efff",
+                    "surface-bright": "#f7f9fb",
+                    "primary-fixed": "#a3f69c",
+                    "on-surface": "#191c1e",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed": "#ffdfa0",
+                    "tertiary-fixed-dim": "#bdc2ff",
+                    "outline-variant": "#bfcaba",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#434ca5",
+                    "on-secondary-fixed-variant": "#5c4300"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.625rem",
+                    "xl": "0.875rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-xs": "4px",
+                    "stack-sm": "8px",
+                    "stack-lg": "24px",
+                    "stack-md": "16px",
+                    "stack-xl": "40px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "container-padding-desktop": "32px",
+                    "container-padding-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["IBM Plex Sans"],
+                    "title-lg": ["IBM Plex Sans"],
+                    "headline-lg": ["IBM Plex Sans"],
+                    "body-lg": ["IBM Plex Sans"],
+                    "headline-lg-mobile": ["IBM Plex Sans"],
+                    "headline-md": ["IBM Plex Sans"],
+                    "display-lg": ["IBM Plex Sans"],
+                    "body-md": ["IBM Plex Sans"],
+                    "label-sm": ["IBM Plex Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a1a1a1; }
+        /* === SolarFlow UI uplift === */
+        body{background:radial-gradient(1100px 520px at 100% -8%,rgba(13,99,27,.06),transparent 60%),#f7f9fb!important}
+        aside h1{color:#a3f69c!important}
+        .shadow-sm{box-shadow:0 1px 2px rgba(16,24,20,.04),0 6px 18px -6px rgba(16,24,20,.10)!important}
+        .shadow-md{box-shadow:0 10px 28px -8px rgba(16,24,20,.14)!important}
+        .shadow-lg,.shadow-xl{box-shadow:0 18px 40px -12px rgba(13,99,27,.22)!important}
+        .bg-primary{background-image:linear-gradient(135deg,#127f28,#0a4d15)}
+        button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-gradient-to-b from-[#0d3a1b] to-[#121619] flex flex-col py-stack-lg z-50">
+<div class="px-gutter mb-stack-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-fixed">SolarFlow</h1>
+<p class="text-surface-variant font-label-md text-label-md opacity-70">Precision Utility</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active State for Quotations -->
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="architecture">architecture</span>
+<span class="font-label-md text-label-md">Site Survey</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">AI Plan Generator</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-primary-fixed bg-primary-container/20 border-r-4 border-primary-fixed active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="request_quote">request_quote</span>
+<span class="font-label-md text-label-md">Quotations</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="engineering">engineering</span>
+<span class="font-label-md text-label-md">Project Tracker</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="build">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center px-gutter py-3 text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-gutter mt-auto">
+<button class="w-full py-3 bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Project
+            </button>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center h-16 px-gutter w-full sticky top-0 bg-surface-container-lowest border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-label-md font-label-md focus:ring-2 focus:ring-primary/20" placeholder="Search clients or projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all active:opacity-80 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer hover:bg-surface-container-low p-1 pr-3 rounded-full transition-all">
+<img alt="User profile" class="w-8 h-8 rounded-full bg-surface-container-high" data-alt="A professional headshot of a middle-eastern solar project manager in a clean white environment. The lighting is bright and even, highlighting a confident expression. The overall aesthetic is professional, modern, and high-fidelity, consistent with a premium corporate CRM interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdSxjDeR6_NZi-ggzVbgobUgN-SRPHdXFzps6_wAyZ_2egNz3bvqqYPoIcKRBpuxdFcZ06YWWgDqT24u9UAwXn4kARblmw52AM082AooE70ZFQP51ka69ZJZNzaOJd9tOxEAwDn_eJZsVCFQ4CTgb000SWooqULPzKwMhXV_qEeKlCHFWF5qTi9JBribuPFy9vsHPti7RIi3ny4-NABcZsTPSevhTbdXdL2iXBis2QYC-9QWP92erc46_cM35gsxR6Zz5xes2NOlZy"/>
+<span class="font-label-md text-label-md text-on-surface font-bold">Ahmed Hassan</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="p-stack-lg flex-1 max-w-[1440px]">
+<!-- Breadcrumbs & Quick Actions -->
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<nav class="flex text-label-sm font-label-sm text-on-surface-variant mb-2">
+<span>Quotations</span>
+<span class="mx-2">/</span>
+<span class="text-primary font-bold">Q-2024-8842</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Solar System Proposal</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Al-Zamil Residential Complex - Phase 2</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+                        Export PDF
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat">chat</span>
+                        Send via WhatsApp
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span>
+                        Send via Email
+                    </button>
+</div>
+</div>
+<!-- Quotation Document Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Document Section -->
+<div class="col-span-8 space-y-stack-lg">
+<!-- Status Header Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-6">
+<div class="space-y-1">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-label-sm">Draft Proposal</span>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-2 uppercase tracking-wider">Valid Until: Oct 24, 2023</p>
+</div>
+<div class="text-right">
+<h3 class="font-title-lg text-title-lg text-primary">SolarFlow Energy Solutions</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">Riyadh, KSA • CR: 1010203040</p>
+</div>
+</div>
+<div class="h-[1px] bg-outline-variant w-full mb-6"></div>
+<div class="grid grid-cols-2 gap-stack-xl">
+<div>
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-2">Prepared For:</h4>
+<p class="font-title-lg text-title-lg text-on-surface">Khalid Al-Mansour</p>
+<p class="text-body-md font-body-md text-on-surface-variant">King Fahd Rd, Al Olaya</p>
+<p class="text-body-md font-body-md text-on-surface-variant">+966 50 123 4567</p>
+</div>
+<div class="text-right">
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-2">Project Details:</h4>
+<p class="text-body-md font-body-md text-on-surface"><span class="font-bold">System Size:</span> 12.5 kWp</p>
+<p class="text-body-md font-body-md text-on-surface"><span class="font-bold">Estimated Yield:</span> 22,400 kWh/yr</p>
+<p class="text-body-md font-body-md text-on-surface"><span class="font-bold">ROI Period:</span> 4.2 Years</p>
+</div>
+</div>
+</div>
+<!-- Breakdown Table Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="bg-inverse-surface p-4 text-on-primary">
+<h3 class="font-title-lg text-title-lg">Equipment &amp; Services Breakdown</h3>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant">
+<th class="p-4 font-label-md text-label-md uppercase">Item Description</th>
+<th class="p-4 font-label-md text-label-md uppercase text-center">Qty</th>
+<th class="p-4 font-label-md text-label-md uppercase text-right">Unit Price</th>
+<th class="p-4 font-label-md text-label-md uppercase text-right">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<p class="font-bold text-on-surface">Tier 1 Monocrystalline Panels (550W)</p>
+<p class="text-label-sm text-on-surface-variant">High-efficiency half-cut cells, 25-year warranty</p>
+</td>
+<td class="p-4 text-center font-label-md">24</td>
+<td class="p-4 text-right font-label-md">SAR 850.00</td>
+<td class="p-4 text-right font-bold">SAR 20,400.00</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<p class="font-bold text-on-surface">Hybrid Smart Inverter (10kW)</p>
+<p class="text-label-sm text-on-surface-variant">Three-phase, dual MPPT, cloud monitoring integrated</p>
+</td>
+<td class="p-4 text-center font-label-md">1</td>
+<td class="p-4 text-right font-label-md">SAR 7,200.00</td>
+<td class="p-4 text-right font-bold">SAR 7,200.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<p class="font-bold text-on-surface">Lithium Storage Battery (5kWh)</p>
+<p class="text-label-sm text-on-surface-variant">Modular LFP battery system, 6000+ cycles</p>
+</td>
+<td class="p-4 text-center font-label-md">2</td>
+<td class="p-4 text-right font-label-md">SAR 9,500.00</td>
+<td class="p-4 text-right font-bold">SAR 19,000.00</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<p class="font-bold text-on-surface">Mounting Structure &amp; Rails</p>
+<p class="text-label-sm text-on-surface-variant">Anodized aluminum for flat roof mounting</p>
+</td>
+<td class="p-4 text-center font-label-md">1</td>
+<td class="p-4 text-right font-label-md">SAR 3,450.00</td>
+<td class="p-4 text-right font-bold">SAR 3,450.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<p class="font-bold text-on-surface">DC/AC Cables &amp; Protection Gear</p>
+<p class="text-label-sm text-on-surface-variant">UV-resistant cables, MC4 connectors, Surge protection</p>
+</td>
+<td class="p-4 text-center font-label-md">1</td>
+<td class="p-4 text-right font-label-md">SAR 1,800.00</td>
+<td class="p-4 text-right font-bold">SAR 1,800.00</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="p-4">
+<p class="font-bold text-on-surface">Professional Installation &amp; Labor</p>
+<p class="text-label-sm text-on-surface-variant">SEC certified technician team, commissioning &amp; testing</p>
+</td>
+<td class="p-4 text-center font-label-md">1</td>
+<td class="p-4 text-right font-label-md">SAR 5,000.00</td>
+<td class="p-4 text-right font-bold">SAR 5,000.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Summary & Totals Section -->
+<div class="col-span-4 space-y-stack-lg">
+<!-- Pricing Totals Card -->
+<div class="bg-primary-container text-on-primary-container p-gutter rounded-xl shadow-lg relative overflow-hidden">
+<!-- Abstract Design Element -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-on-primary-container/10 rounded-full blur-3xl"></div>
+<h3 class="font-title-lg text-title-lg mb-6 border-b border-on-primary-container/20 pb-2">Financial Summary</h3>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="font-label-md text-label-md opacity-80">Subtotal</span>
+<span class="font-label-md text-label-md">SAR 56,850.00</span>
+</div>
+<div class="flex justify-between text-secondary-fixed">
+<span class="font-label-md text-label-md">Eco-Incentive Discount</span>
+<span class="font-label-md text-label-md">- SAR 2,842.50</span>
+</div>
+<div class="flex justify-between border-t border-on-primary-container/10 pt-4">
+<span class="font-label-md text-label-md opacity-80">Net Amount</span>
+<span class="font-label-md text-label-md">SAR 54,007.50</span>
+</div>
+<div class="flex justify-between">
+<span class="font-label-md text-label-md opacity-80">VAT (15%)</span>
+<span class="font-label-md text-label-md">SAR 8,101.12</span>
+</div>
+<div class="bg-on-primary-container/10 -mx-gutter px-gutter py-4 mt-6">
+<div class="flex justify-between items-center">
+<span class="font-title-lg text-title-lg font-bold">Final Price</span>
+<span class="text-[28px] font-bold">SAR 62,108.62</span>
+</div>
+</div>
+</div>
+<p class="text-[11px] mt-6 opacity-70 italic">Price includes delivery, setup, and 2-year maintenance support.</p>
+</div>
+<!-- Project Timeline/Status Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-xl shadow-sm">
+<h3 class="font-title-lg text-title-lg mb-4 text-on-surface">Proposed Timeline</h3>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</div>
+<div class="w-[2px] h-8 bg-primary"></div>
+</div>
+<div>
+<p class="font-bold text-label-md">Site Survey Complete</p>
+<p class="text-label-sm text-on-surface-variant">Completed on Oct 05, 2023</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]" data-icon="pending">pending</span>
+</div>
+<div class="w-[2px] h-8 bg-outline-variant"></div>
+</div>
+<div>
+<p class="font-bold text-label-md">Proposal Approval</p>
+<p class="text-label-sm text-on-surface-variant">Awaiting client signature</p>
+</div>
+</div>
+<div class="flex gap-4 opacity-50">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="inventory">inventory</span>
+</div>
+<div class="w-[2px] h-8 bg-outline-variant"></div>
+</div>
+<div>
+<p class="font-bold text-label-md">Material Procurement</p>
+<p class="text-label-sm text-on-surface-variant">Est: 5-7 working days</p>
+</div>
+</div>
+<div class="flex gap-4 opacity-50">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="bolt">bolt</span>
+</div>
+</div>
+<div>
+<p class="font-bold text-label-md">Installation &amp; Testing</p>
+<p class="text-label-sm text-on-surface-variant">Est: 3 working days</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Internal Notes -->
+<div class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">CRM Notes</h3>
+<button class="text-primary hover:underline text-label-sm font-label-sm">Edit</button>
+</div>
+<p class="text-body-md text-on-surface-variant italic">
+                            "Client requested premium panels for the east-facing roof segment. Mentioned preference for hybrid inverter to support future EV charger expansion. VIP Client - handle with care."
+                        </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for Main Destinations) -->
+<!-- Suppressed for Details Page according to instructions -->
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                row.addEventListener('click', () => {
+                    row.classList.toggle('bg-primary/5');
+                });
+            });
+
+            // Subtle parallax effect on pricing card
+            const pricingCard = document.querySelector('.bg-primary-container');
+            document.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 50;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 50;
+                pricingCard.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+        });
+    </script>
+</body></html>

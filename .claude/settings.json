@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --filter @solarflow/api typecheck)",
+      "Bash(echo \"EXIT_TYPECHECK=$?\")",
+      "Bash(pnpm -r typecheck)",
+      "Bash(awk '{print $11,$12,$13}')",
+      "Bash(pnpm -s typecheck)",
+      "Bash(ssh root@213.199.54.61 'bash -lc \"certbot --nginx -d solarflow.ibahsoun.com --non-interactive --redirect --keep-until-expiring 2>&1 | tail -25\"')"
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | SolarFlow CRM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#0d631b",
+                        "on-primary-fixed": "#002204",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-container": "#2e7d32",
+                        "inverse-primary": "#88d982",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#1b6d24",
+                        "outline": "#707a6c",
+                        "on-primary-container": "#cbffc2",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#000767",
+                        "surface-container": "#eceef0",
+                        "surface-dim": "#d8dadc",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-container": "#6f5100",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#5c65c0",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#fec330",
+                        "on-surface-variant": "#40493d",
+                        "primary-fixed-dim": "#88d982",
+                        "tertiary-fixed": "#e0e0ff",
+                        "on-tertiary-fixed-variant": "#343d96",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed-dim": "#f8bd2a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-secondary-fixed": "#261a00",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3e5",
+                        "secondary": "#795900",
+                        "on-tertiary-container": "#f1efff",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed": "#a3f69c",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed": "#ffdfa0",
+                        "tertiary-fixed-dim": "#bdc2ff",
+                        "outline-variant": "#bfcaba",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#434ca5",
+                        "on-secondary-fixed-variant": "#5c4300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.625rem",
+                        "xl": "0.875rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xs": "4px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "stack-xl": "40px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-padding-desktop": "32px",
+                        "container-padding-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["IBM Plex Sans"],
+                        "title-lg": ["IBM Plex Sans"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "headline-lg-mobile": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "body-md": ["IBM Plex Sans"],
+                        "label-sm": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "IBM Plex Sans", sans-serif
+    }
+.glass-overlay {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px)
+    }
+.hero-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCVV7iiG5IAuAyS-YCuNfNdGjRf9vJm8KcmPI5ByrkgxzVQFcYDoqg-9O3nzmoCtsF3He6qhv0GgPf0Sr1-OBfbRaOUtrx0SAwtJfty7cQndDvnka59sAdhvKziXMUYVcUNhEzFFQeycyQWv4W4K2w4P2CfJbG-8cCMiL9NFvAvz6865iVrjylcT3LM3IJ88bve_RPVaptZQ0UmpxyGQPC8p2I8Wi9mVsHfB6MT4YTIrWThhMvz80fksKsUru4-KvH8-fM9dv5fcElh);
+    background-size: cover;
+    background-position: center
+    }
+input:focus {
+    box-shadow: 0 0 0 2px rgba(13, 99, 27, 0.2)
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }/* === SolarFlow UI uplift === */
+.shadow-sm{box-shadow:0 1px 2px rgba(16,24,20,.04),0 6px 18px -6px rgba(16,24,20,.10)!important}
+.shadow-md{box-shadow:0 10px 28px -8px rgba(16,24,20,.14)!important}
+.shadow-lg,.shadow-xl{box-shadow:0 24px 60px -16px rgba(0,0,0,.45)!important}
+.bg-primary{background-image:linear-gradient(135deg,#127f28,#0a4d15)}
+button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+</style>
+</head>
+<body class="bg-background text-on-surface m-0 p-0 overflow-hidden h-screen w-screen flex flex-col">
+<!-- Background Layer -->
+<div class="fixed inset-0 hero-bg z-0" data-alt="A cinematic, wide-angle shot of a sprawling solar farm nestled within a golden Mediterranean landscape at sunset. Rows of high-efficiency silicon solar panels stretch across gentle rolling hills under a vibrant sky of amber and soft blue. The lighting is warm and natural, emphasizing the industrial reliability and sustainable future of green energy. The visual style is crisp, high-fidelity, and professional, perfectly capturing a modern corporate solar energy aesthetic.">
+<div class="absolute inset-0 bg-black/30 backdrop-brightness-75"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-center p-container-padding-mobile md:p-container-padding-desktop">
+<!-- Center Login Card -->
+<div class="w-full max-w-[440px] bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-500 border border-outline-variant/30">
+<!-- Card Header / Logo Area -->
+<div class="px-gutter pt-stack-xl pb-stack-lg flex flex-col items-center border-b border-surface-variant/50">
+<div class="flex items-center gap-stack-sm mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-[40px]" style="font-variation-settings: 'FILL' 1;">solar_power</span>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight font-bold">SolarFlow</h1>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-80">Precision Utility Management</p>
+</div>
+<!-- Login Form -->
+<form class="p-gutter flex flex-col space-y-stack-lg" id="loginForm" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="flex flex-col gap-stack-xs">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none focus:border-primary focus:bg-white transition-all" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-stack-xs">
+<div class="flex justify-between items-center px-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full pl-12 pr-12 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none focus:border-primary focus:bg-white transition-all" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="passIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-stack-sm">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" id="remember" name="remember" type="checkbox"/>
+<label class="font-label-md text-label-md text-on-surface-variant select-none" for="remember">Remember me on this device</label>
+</div>
+<!-- Login Button -->
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary py-3.5 rounded-lg font-title-lg text-title-lg shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-stack-sm group" type="submit">
+<span>Login to CRM</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Card Footer (Secondary Action) -->
+<div class="px-gutter pb-gutter pt-stack-sm text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+                    Don't have access? <a class="text-primary font-bold hover:underline" href="#">Contact Administrator</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Global Footer / Language Toggle -->
+<footer class="relative z-10 w-full p-stack-lg flex flex-col md:flex-row items-center justify-between gap-stack-md text-white/80">
+<div class="font-label-sm text-label-sm order-2 md:order-1">
+            © 2024 SolarFlow Precision Utility. All rights reserved.
+        </div>
+<!-- Language Switcher -->
+<div class="flex items-center gap-stack-lg order-1 md:order-2">
+<div class="flex items-center gap-stack-sm bg-white/10 glass-overlay px-4 py-2 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-[18px]">language</span>
+<div class="flex gap-stack-md">
+<button class="font-label-md text-label-md text-white font-bold border-b-2 border-primary-fixed">English</button>
+<span class="text-white/30">|</span>
+<button class="font-label-md text-label-md text-white/60 hover:text-white transition-colors" dir="rtl">العربية</button>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('passIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerText = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.innerText = 'visibility';
+            }
+        }
+
+        // Simple button press effect
+        const btn = document.querySelector('button[type="submit"]');
+        btn.addEventListener('click', () => {
+            btn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Authenticating...</span>
+            `;
+            setTimeout(() => {
+                btn.innerHTML = `<span>Login to CRM</span><span class="material-symbols-outlined">arrow_forward</span>`;
+            }, 2000);
+        });
+    </script>
+</body></html>

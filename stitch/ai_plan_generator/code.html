@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SolarFlow AI Plan Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        /* === SolarFlow UI uplift === */
+        body{background:radial-gradient(1100px 520px at 100% -8%,rgba(13,99,27,.06),transparent 60%),#f7f9fb!important}
+        aside h1{color:#a3f69c!important}
+        .shadow-sm{box-shadow:0 1px 2px rgba(16,24,20,.04),0 6px 18px -6px rgba(16,24,20,.10)!important}
+        .shadow-md{box-shadow:0 10px 28px -8px rgba(16,24,20,.14)!important}
+        .shadow-lg,.shadow-xl{box-shadow:0 18px 40px -12px rgba(13,99,27,.22)!important}
+        .bg-primary{background-image:linear-gradient(135deg,#127f28,#0a4d15)}
+        button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#0d631b",
+                        "on-primary-fixed": "#002204",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-container": "#2e7d32",
+                        "inverse-primary": "#88d982",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#1b6d24",
+                        "outline": "#707a6c",
+                        "on-primary-container": "#cbffc2",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#000767",
+                        "surface-container": "#eceef0",
+                        "surface-dim": "#d8dadc",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-container": "#6f5100",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#5c65c0",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#fec330",
+                        "on-surface-variant": "#40493d",
+                        "primary-fixed-dim": "#88d982",
+                        "tertiary-fixed": "#e0e0ff",
+                        "on-tertiary-fixed-variant": "#343d96",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed-dim": "#f8bd2a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-secondary-fixed": "#261a00",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3e5",
+                        "secondary": "#795900",
+                        "on-tertiary-container": "#f1efff",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed": "#a3f69c",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed": "#ffdfa0",
+                        "tertiary-fixed-dim": "#bdc2ff",
+                        "outline-variant": "#bfcaba",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#434ca5",
+                        "on-secondary-fixed-variant": "#5c4300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.625rem",
+                        "xl": "0.875rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xs": "4px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "stack-xl": "40px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-padding-desktop": "32px",
+                        "container-padding-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["IBM Plex Sans"],
+                        "title-lg": ["IBM Plex Sans"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "body-md": ["IBM Plex Sans"],
+                        "label-sm": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Fixed Shell) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-gradient-to-b from-[#0d3a1b] to-[#121619] flex flex-col py-stack-lg z-50">
+<div class="px-gutter mb-stack-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-fixed">SolarFlow</h1>
+<p class="font-label-md text-label-md text-surface-variant/70">Precision Utility</p>
+</div>
+<nav class="flex-1 px-stack-md space-y-1">
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">groups</span> Clients
+            </a>
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">architecture</span> Site Survey
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-primary-fixed bg-primary-container/20 border-r-4 border-primary-fixed font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span> AI Plan Generator
+            </a>
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">request_quote</span> Quotations
+            </a>
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">engineering</span> Project Tracker
+            </a>
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">build</span> Maintenance
+            </a>
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center gap-3 px-stack-md py-stack-sm rounded-lg text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</nav>
+<div class="px-stack-md mt-auto">
+<button class="w-full py-stack-md bg-primary-container text-on-primary-container rounded-xl font-label-md text-label-md font-bold shadow-lg hover:scale-[0.98] transition-all duration-200">
+                New Project
+            </button>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-16 ml-[280px] px-gutter w-[calc(100%-280px)] flex justify-between items-center bg-surface-container-lowest border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-stack-lg flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full font-label-md text-label-md focus:ring-2 focus:ring-primary/20" placeholder="Search project metrics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-stack-sm cursor-pointer hover:bg-surface-container-low p-1 pr-3 rounded-full transition-all">
+<img alt="User profile" class="w-8 h-8 rounded-full bg-primary-fixed" data-alt="A professional headshot of a Middle Eastern engineer in a clean white corporate uniform, smiling warmly against a blurred architectural office background with soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHQuK1L1rnGPtt10A0yXjcjsjfrJnQxHmgXZejyE78MQmcwN2nuyRb4hYtjMlCZJ5KYvajWCDnSSLNLGycEHSXCURT1AvtFQceXeRzsD8-BIFFct2pNfgVABOuIlde6okDajit7nxWZ7WbrP0ZRAGjl52yiji3GFm30vDxmVZdAxt2TtgB8DPxJ7oLRtkOTyx1Mc68vVQT2vFRywa0LrWlWxPS07YtzRT_rB0PyEm1UXfcL4_2ckxG531TxHeBpFsjNgpSaqai90QD"/>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Omar Al-Sayed</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] mt-16 p-stack-xl min-h-screen">
+<div class="max-w-[1440px] mx-auto">
+<!-- Header Section -->
+<section class="mb-stack-xl">
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">AI Plan Comparison</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Optimized configurations based on Al-Rawdah Residence survey data.</p>
+</div>
+<button class="flex items-center gap-2 px-stack-md py-stack-sm border border-outline text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">edit</span> Refine Input
+                    </button>
+</div>
+<!-- Input Summary Bar -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-md bg-surface-container-low p-stack-lg rounded-xl border border-outline-variant">
+<div class="flex items-center gap-4 border-r border-outline-variant pr-stack-md">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Budget Range</p>
+<p class="font-title-lg text-title-lg text-on-surface">$12,000 - $18,000</p>
+</div>
+</div>
+<div class="flex items-center gap-4 border-r border-outline-variant pr-stack-md">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Avg. Usage</p>
+<p class="font-title-lg text-title-lg text-on-surface">850 kWh / mo</p>
+</div>
+</div>
+<div class="flex items-center gap-4 border-r border-outline-variant pr-stack-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">roofing</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Roof Area</p>
+<p class="font-title-lg text-title-lg text-on-surface">145 m² Available</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-outline-variant/20 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">wb_sunny</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Irradiance</p>
+<p class="font-title-lg text-title-lg text-on-surface">6.2 kWh/m²/day</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Plans Comparison (Asymmetric Bento-like grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg items-stretch">
+<!-- Economy Plan -->
+<div class="group flex flex-col bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+<div class="p-stack-lg border-b border-outline-variant bg-gradient-to-br from-surface-container-low to-transparent">
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm rounded-full mb-3 inline-block uppercase tracking-wider">High Efficiency</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Economy Plan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Focused on immediate ROI and essential needs.</p>
+</div>
+<div class="p-stack-lg flex-1 space-y-stack-lg">
+<div class="grid grid-cols-2 gap-stack-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">System Size</p>
+<p class="font-title-lg text-title-lg text-on-surface">5.4 kW</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Panels</p>
+<p class="font-title-lg text-title-lg text-on-surface">12 Units</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Battery</p>
+<p class="font-title-lg text-title-lg text-on-surface">0 kWh</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Payback</p>
+<p class="font-title-lg text-title-lg text-primary">3.2 Years</p>
+</div>
+</div>
+<div class="p-stack-md bg-primary/5 rounded-xl border border-primary/10">
+<p class="font-label-sm text-label-sm text-primary uppercase font-bold mb-1">10-Year Savings</p>
+<p class="font-display-lg text-headline-lg text-primary">$24,500</p>
+</div>
+<ul class="space-y-stack-sm">
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Grid-tied system
+                            </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Net metering ready
+                            </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> 25-year panel warranty
+                            </li>
+</ul>
+</div>
+<div class="p-stack-lg border-t border-outline-variant bg-surface-container-low">
+<div class="flex justify-between items-center mb-stack-md">
+<p class="font-label-md text-label-md text-on-surface-variant">Total Investment</p>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">$10,200</p>
+</div>
+<button class="w-full py-stack-md bg-inverse-surface text-surface-bright rounded-xl font-label-md text-label-md font-bold hover:bg-primary transition-all">
+                            Select &amp; Generate Quotation
+                        </button>
+</div>
+</div>
+<!-- Balanced Plan (Featured) -->
+<div class="group flex flex-col bg-surface-container-lowest border-2 border-primary rounded-2xl overflow-hidden shadow-xl scale-[1.02] relative z-10">
+<div class="absolute top-4 right-4 px-3 py-1 bg-primary text-on-primary font-label-sm text-label-sm rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> Recommended
+                    </div>
+<div class="p-stack-lg border-b border-outline-variant bg-gradient-to-br from-primary/10 to-transparent">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container font-label-sm text-label-sm rounded-full mb-3 inline-block uppercase tracking-wider">Best Value</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Balanced Plan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">The optimal blend of cost, storage, and performance.</p>
+</div>
+<div class="p-stack-lg flex-1 space-y-stack-lg">
+<div class="grid grid-cols-2 gap-stack-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">System Size</p>
+<p class="font-title-lg text-title-lg text-on-surface">8.2 kW</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Panels</p>
+<p class="font-title-lg text-title-lg text-on-surface">18 Units</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Battery</p>
+<p class="font-title-lg text-title-lg text-on-surface">5 kWh</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Payback</p>
+<p class="font-title-lg text-title-lg text-primary">4.8 Years</p>
+</div>
+</div>
+<div class="p-stack-md bg-primary-container text-on-primary-container rounded-xl">
+<p class="font-label-sm text-label-sm text-on-primary-container/80 uppercase font-bold mb-1">10-Year Savings</p>
+<p class="font-display-lg text-headline-lg">$38,900</p>
+</div>
+<ul class="space-y-stack-sm">
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Night-time storage
+                            </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Smart AI monitoring
+                            </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Peak shaving technology
+                            </li>
+</ul>
+</div>
+<div class="p-stack-lg border-t border-outline-variant bg-surface-container-low">
+<div class="flex justify-between items-center mb-stack-md">
+<p class="font-label-md text-label-md text-on-surface-variant">Total Investment</p>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">$15,400</p>
+</div>
+<button class="w-full py-stack-md bg-primary text-on-primary rounded-xl font-label-md text-label-md font-bold shadow-lg hover:brightness-110 transition-all">
+                            Select &amp; Generate Quotation
+                        </button>
+</div>
+</div>
+<!-- Premium Plan -->
+<div class="group flex flex-col bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+<div class="p-stack-lg border-b border-outline-variant bg-gradient-to-br from-secondary/10 to-transparent">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-full mb-3 inline-block uppercase tracking-wider">Ultimate Freedom</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Premium Plan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Maximum energy independence and luxury features.</p>
+</div>
+<div class="p-stack-lg flex-1 space-y-stack-lg">
+<div class="grid grid-cols-2 gap-stack-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">System Size</p>
+<p class="font-title-lg text-title-lg text-on-surface">12.0 kW</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Panels</p>
+<p class="font-title-lg text-title-lg text-on-surface">26 Units</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Battery</p>
+<p class="font-title-lg text-title-lg text-on-surface">15 kWh</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Payback</p>
+<p class="font-title-lg text-title-lg text-primary">6.1 Years</p>
+</div>
+</div>
+<div class="p-stack-md bg-secondary/5 rounded-xl border border-secondary/10">
+<p class="font-label-sm text-label-sm text-secondary uppercase font-bold mb-1">10-Year Savings</p>
+<p class="font-display-lg text-headline-lg text-secondary">$52,200</p>
+</div>
+<ul class="space-y-stack-sm">
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span> 95% Grid independence
+                            </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span> Bifacial N-type panels
+                            </li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span> 24/7 Concierge support
+                            </li>
+</ul>
+</div>
+<div class="p-stack-lg border-t border-outline-variant bg-surface-container-low">
+<div class="flex justify-between items-center mb-stack-md">
+<p class="font-label-md text-label-md text-on-surface-variant">Total Investment</p>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">$23,800</p>
+</div>
+<button class="w-full py-stack-md bg-inverse-surface text-surface-bright rounded-xl font-label-md text-label-md font-bold hover:bg-secondary transition-all">
+                            Select &amp; Generate Quotation
+                        </button>
+</div>
+</div>
+</div>
+<!-- Additional Context Section (Bento Grid Style) -->
+<section class="mt-stack-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-lg">
+<div class="col-span-1 md:col-span-2 bg-surface-container border border-outline-variant rounded-2xl p-stack-lg flex gap-stack-lg items-center">
+<div class="hidden sm:block flex-shrink-0">
+<img alt="Data analysis" class="w-24 h-24 rounded-xl" data-alt="A clean, high-fidelity 3D rendering of a solar energy dashboard with vibrant green and blue progress rings, floating over a minimalist white surface. The lighting is soft and professional, with a focus on precision and data-driven clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeK4QUBwk30GYWnax37Df8rBOsbJwwL7iiXgbyhECoev7HzexmSXYgXGNvcB8jUJUW_THiT6pZJ5FOKVfiLvO1vfAGsXQzcMiJx1Kjd8yXDNTNyvd9agLzgqvnPwor2TAzXBAVlGsN8gsaqA8bmO8ED0ghp_gk-pPed3pqnkDEigyXwkV0NVsrJMaLRLWQADhQwfO3H_gwKsnG_pnlEVo7QWNHuShy8VV-urgjxdpcyN488o8zdFiQiRljs5pPqVlMceMySASHub_l"/>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Environmental Impact</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Switching to the Balanced Plan is equivalent to planting 142 trees annually and reducing your carbon footprint by 4.2 tons of CO2 per year.</p>
+<div class="flex gap-stack-md">
+<div class="px-4 py-2 bg-white/50 rounded-lg border border-outline-variant">
+<span class="font-bold text-primary">85%</span> <span class="font-label-sm text-label-sm text-on-surface-variant">Renewable mix</span>
+</div>
+<div class="px-4 py-2 bg-white/50 rounded-lg border border-outline-variant">
+<span class="font-bold text-primary">A+</span> <span class="font-label-sm text-label-sm text-on-surface-variant">Efficiency Grade</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary-container text-on-primary-container rounded-2xl p-stack-lg relative overflow-hidden">
+<span class="material-symbols-outlined absolute -bottom-6 -right-6 text-[120px] opacity-10">bolt</span>
+<h4 class="font-title-lg text-title-lg mb-2 relative z-10">AI Insights</h4>
+<p class="font-label-md text-label-md relative z-10 opacity-90">Based on historical weather patterns in your region, we've factored in a 12% increase in summer efficiency for your specific roof tilt.</p>
+<button class="mt-4 px-4 py-2 bg-white/20 hover:bg-white/30 transition-all rounded-lg font-label-md text-label-md relative z-10">View Detailed Report</button>
+</div>
+</section>
+</div>
+</main>
+<script>
+        // Simple micro-interactions for plan selection
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.98)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add a subtle parallax effect to the active card
+        const recommendedCard = document.querySelector('.scale-\\[1\\.02\\]');
+        document.addEventListener('mousemove', (e) => {
+            if (!recommendedCard) return;
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 50;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 50;
+            recommendedCard.style.transform = `scale(1.02) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body></html>

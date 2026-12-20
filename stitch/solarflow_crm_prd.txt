@@ -1,0 +1,21 @@
+# SolarFlow CRM - Product Requirements Document
+
+## Overview
+A specialized SaaS platform for solar installation companies in the Middle East (specifically Lebanon) to manage the end-to-end customer journey from lead to maintenance.
+
+## Design Goals
+- **Bilingual Support:** Full English and Arabic UI support.
+- **Trust & Professionalism:** High-quality visuals that convey technical expertise.
+- **Efficiency:** Quick access to AI-powered recommendations and quotation exports.
+
+## Core Screen List
+1. **Login:** Solar-themed entry point.
+2. **Dashboard:** KPI summary and analytics.
+3. **Client List:** Data-heavy management table.
+4. **Site Survey Form:** Multi-input collection for technical assessments.
+5. **AI Plan Generator:** Step-by-step recommendation engine.
+6. **Quotation:** Financial breakdown and export options.
+7. **Project Tracker:** Kanban/Timeline for installation stages.
+8. **Maintenance:** Warranty and service scheduling.
+9. **Inventory:** Stock management for solar hardware.
+10. **Settings:** System configuration and AI tuning.

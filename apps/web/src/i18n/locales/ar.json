@@ -1,0 +1,707 @@
+{
+  "app": {
+    "name": "سولارفلو",
+    "tagline": "دقة المرافق"
+  },
+  "common": {
+    "language": "اللغة",
+    "english": "English",
+    "arabic": "العربية",
+    "loading": "جارٍ التحميل…",
+    "search": "بحث"
+  },
+  "auth": {
+    "title": "مرحبًا بعودتك",
+    "subtitle": "سجّل الدخول إلى مساحة عمل سولارفلو",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "you@company.com",
+    "emailInvalid": "أدخل بريدًا إلكترونيًا صالحًا",
+    "password": "كلمة المرور",
+    "passwordPlaceholder": "••••••••",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "rememberMe": "تذكّرني",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "signIn": "تسجيل الدخول",
+    "signingIn": "جارٍ تسجيل الدخول…",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "errorGeneric": "حدث خطأ ما. حاول مرة أخرى.",
+    "logout": "تسجيل الخروج",
+    "noAccount": "جديد على سولارفلو؟",
+    "registerLink": "أنشئ حساب شركة",
+    "registerTitle": "أنشئ مساحة عملك",
+    "registerSubtitle": "قم بإعداد شركتك وحساب المسؤول الخاص بك",
+    "companyName": "اسم الشركة",
+    "companyNamePlaceholder": "مثال: سيدار سولار ش.م.م",
+    "fullName": "اسمك",
+    "fullNamePlaceholder": "الاسم الكامل",
+    "passwordTooShort": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+    "createAccount": "إنشاء الحساب",
+    "creatingAccount": "جارٍ إنشاء الحساب…",
+    "emailTaken": "يوجد حساب بهذا البريد الإلكتروني بالفعل",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "signInLink": "تسجيل الدخول",
+    "inviteTitle": "انضم إلى {{company}}",
+    "inviteSubtitle": "تمت دعوتك بدور {{role}}. اختر كلمة مرور لإكمال إعداد حسابك.",
+    "inviteJoin": "الانضمام إلى مساحة العمل",
+    "inviteJoining": "جارٍ الانضمام…",
+    "inviteInvalidTitle": "رابط الدعوة هذا غير صالح",
+    "inviteInvalidBody": "ربما انتهت صلاحيته أو تم استخدامه من قبل. اطلب رابطًا جديدًا من المسؤول.",
+    "inviteEmailTaken": "يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول بدلًا من ذلك.",
+    "backToSignIn": "العودة إلى تسجيل الدخول"
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب"
+  },
+  "roles": {
+    "ADMIN": "مدير",
+    "SALES": "مبيعات",
+    "TECHNICIAN": "فني"
+  },
+  "userStatus": {
+    "ACTIVE": "نشط",
+    "INACTIVE": "غير نشط"
+  },
+  "settings": {
+    "title": "الإعدادات وضبط الذكاء الاصطناعي",
+    "subtitle": "ملف الشركة، وضبط تسعير الذكاء الاصطناعي، ووصول الفريق.",
+    "restricted": "الإعدادات متاحة للمسؤولين فقط.",
+    "saved": "تم الحفظ",
+    "save": "حفظ",
+    "discard": "تجاهل",
+    "profile": {
+      "title": "ملف الشركة",
+      "name": "اسم الشركة",
+      "vat": "الرقم الضريبي",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "hq": "عنوان المقر",
+      "currency": "العملة الأساسية",
+      "rate": "سعر صرف الدولار إلى الليرة",
+      "rateHint": "متقلّب — يُستخدم في كل عرض ثنائي العملة.",
+      "logo": "شعار الشركة",
+      "logoHint": "PNG أو JPG. يُرفع فورًا.",
+      "logoSet": "تم رفع الشعار"
+    },
+    "tuning": {
+      "title": "معايير ضبط الذكاء الاصطناعي",
+      "marginsTitle": "هوامش التسعير (% ربح)",
+      "marginEconomy": "اقتصادي",
+      "marginBalanced": "متوازن",
+      "marginPremium": "متميّز",
+      "efficiency": "عتبة الكفاءة (نسبة الأداء)",
+      "irradiance": "تعديل الإشعاع",
+      "costsTitle": "تكاليف العتاد (دولار)",
+      "panelPerKw": "تكلفة الألواح / ك.و",
+      "inverterPerKw": "تكلفة العاكس / ك.و",
+      "batteryPerKwh": "تكلفة البطارية / ك.و.س",
+      "baseInstall": "تكلفة التركيب الأساسية",
+      "panelWatt": "قدرة اللوح (واط)",
+      "tariff": "تعرفة الكهرباء (دولار/ك.و.س)",
+      "note": "تنطبق التغييرات على الخطط المُولّدة حديثًا. الحقول غير المحدّدة تعود للقيم الافتراضية."
+    },
+    "templates": {
+      "title": "قوالب العروض",
+      "note": "تستخدم العروض تخطيط العرض القياسي. تأتي القوالب المخصّصة في مرحلة لاحقة."
+    },
+    "users": {
+      "title": "التحكم في وصول المستخدمين",
+      "invite": "دعوة عضو",
+      "member": "العضو",
+      "role": "الدور",
+      "lastActive": "آخر نشاط",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "never": "أبدًا",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "invite": {
+      "title": "دعوة عضو",
+      "name": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "role": "الدور",
+      "create": "إنشاء رابط الدعوة",
+      "emailExists": "يوجد مستخدم بهذا البريد بالفعل.",
+      "linkReady": "رابط الدعوة لـ {{name}} جاهز. شاركه معه — وسيختار كلمة المرور بنفسه.",
+      "link": "رابط الدعوة",
+      "linkHint": "يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد 7 أيام.",
+      "copyLink": "نسخ الرابط",
+      "copied": "تم النسخ!",
+      "done": "تم",
+      "pendingTitle": "الدعوات المعلّقة",
+      "expires": "تنتهي {{date}}",
+      "revoke": "إلغاء"
+    }
+  },
+  "dashboard": {
+    "title": "نظرة عامة على العمليات",
+    "welcome": "مرحبًا، {{name}}",
+    "subtitle": "نظرة عامة على العمليات",
+    "signedInAs": "تم تسجيل الدخول باسم",
+    "note": "تُضاف عناصر لوحة التحكم في مرحلة لاحقة.",
+    "stats": {
+      "totalClients": "إجمالي العملاء",
+      "activeQuotes": "عروض نشطة",
+      "installed": "مُركّب",
+      "maintenance": "الصيانة",
+      "revenue": "الإيرادات",
+      "capacity": "إجمالي القدرة"
+    },
+    "charts": {
+      "revenue": "اتجاهات الإيرادات الشهرية",
+      "velocity": "وتيرة التركيب",
+      "residential": "سكني",
+      "business": "تجاري",
+      "budget": "شرائح الميزانية",
+      "packages": "الباقات الأكثر شيوعًا"
+    },
+    "segment": {
+      "ENTERPRISE": "مؤسسات",
+      "SME": "شركات صغيرة ومتوسطة",
+      "RESIDENTIAL": "سكني"
+    },
+    "empty": {
+      "revenue": "لا إيرادات معتمدة بعد.",
+      "velocity": "لم تكتمل أي تركيبات بعد.",
+      "budget": "لا ميزانيات عملاء مسجّلة بعد.",
+      "packages": "لم تُولّد أي خطط بعد."
+    }
+  },
+  "placeholder": {
+    "comingSoon": "تصل هذه الشاشة في مرحلة لاحقة."
+  },
+  "clients": {
+    "title": "إدارة العملاء",
+    "subtitle": "ابحث وصفِّ وأدِر عملاء الطاقة الشمسية لديك.",
+    "addNew": "إضافة عميل جديد",
+    "export": "تصدير",
+    "searchPlaceholder": "ابحث بالاسم أو المرجع أو الهاتف أو الموقع…",
+    "empty": "لم يُعثر على عملاء",
+    "unassigned": "غير مُعيّن",
+    "deleteConfirm": "حذف {{name}}؟ يتم الحذف بشكل مبدئي ويمكن للمدير استعادته.",
+    "created": "تم إنشاء العميل",
+    "updated": "تم تحديث العميل",
+    "deleted": "تم حذف العميل",
+    "tabs": { "all": "الكل", "residential": "سكني", "business": "تجاري" },
+    "filters": {
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "location": "الموقع",
+      "locationPlaceholder": "أي موقع"
+    },
+    "col": {
+      "client": "العميل",
+      "ref": "المرجع",
+      "phone": "الهاتف",
+      "location": "الموقع",
+      "budget": "الميزانية",
+      "type": "النوع",
+      "status": "الحالة",
+      "engineer": "المهندس"
+    }
+  },
+  "clientStatus": {
+    "LEAD": "عميل محتمل",
+    "SURVEY": "معاينة",
+    "PLAN_GENERATED": "تم إنشاء الخطة",
+    "QUOTED": "تم التسعير",
+    "APPROVED": "معتمد",
+    "SCHEDULED": "مجدول",
+    "INSTALLED": "مُركّب",
+    "MAINTENANCE": "صيانة"
+  },
+  "propertyType": {
+    "RESIDENTIAL": "سكني",
+    "BUSINESS": "تجاري"
+  },
+  "survey": {
+    "newTitle": "عميل ومعاينة ميدانية جديدة",
+    "editTitle": "تعديل العميل والمعاينة",
+    "back": "العودة إلى العملاء",
+    "personal": "البيانات الشخصية",
+    "technical": "المقاييس الفنية",
+    "infra": "البنية التحتية والتفضيلات",
+    "media": "الوسائط والمستندات",
+    "name": "الاسم الكامل",
+    "phone": "الهاتف",
+    "location": "الموقع",
+    "propertyType": "نوع العقار",
+    "budget": "الميزانية (دولار)",
+    "status": "الحالة",
+    "notes": "ملاحظات",
+    "engineer": "المهندس المُعيّن",
+    "monthlyBill": "الفاتورة الشهرية (دولار)",
+    "dailyUsage": "الاستهلاك اليومي (ك.و.س)",
+    "roofArea": "مساحة السطح (م²)",
+    "irradiance": "الإشعاع الشمسي (ك.و.س/م²/يوم)",
+    "azimuth": "اتجاه السطح (°)",
+    "gridHours": "توفّر الشبكة (ساعة/يوم)",
+    "backupHours": "ساعات الطاقة الاحتياطية",
+    "generatorHours": "تشغيل المولّد (ساعة/يوم)",
+    "batteryPref": "تفضيل البطارية الاحتياطية",
+    "inverterPref": "تفضيل العاكس",
+    "appliancesTitle": "الأجهزة",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "cancel": "إلغاء",
+    "clientReadOnly": "يمكن للفنيين تعديل المعاينة دون بيانات العميل.",
+    "draftSaved": "تم حفظ المسودة",
+    "draftSaving": "جارٍ حفظ المسودة…",
+    "appliances": {
+      "ac": "مكيّف الهواء",
+      "fridge": "الثلاجة",
+      "washer": "الغسالة",
+      "waterHeater": "سخّان المياه",
+      "lighting": "الإضاءة",
+      "pump": "مضخة المياه",
+      "tv": "التلفزيون / الإلكترونيات",
+      "oven": "الفرن الكهربائي"
+    },
+    "battery": { "none": "بدون احتياطي", "essential": "الأحمال الأساسية", "whole": "المنزل بالكامل" },
+    "inverter": { "string": "عاكس سلسلة", "hybrid": "هجين", "micro": "عاكسات دقيقة" },
+    "upload": {
+      "roof": "صور السطح",
+      "roofHint": "حتى ٥ صور (JPG، PNG، WebP)",
+      "panel": "اللوحة الكهربائية / المخطط",
+      "panelHint": "صورة اللوحة أو المخطط أحادي الخط",
+      "saveFirst": "احفظ العميل أولاً لتفعيل الرفع",
+      "uploading": "جارٍ الرفع…",
+      "uploadError": "فشل الرفع"
+    },
+    "insightTitle": "رؤية القدرة بالذكاء الاصطناعي",
+    "insightRecommended": "النظام الموصى به",
+    "insightPanels": "{{count}} لوح",
+    "insightDaily": "≈ {{kwh}} ك.و.س/يوم توليد",
+    "insightNeedData": "أضف الاستهلاك اليومي ومساحة السطح والإشعاع لتقدير مباشر.",
+    "insightNote": "معاينة تقديرية — يحسّنها اقتراح الذكاء الاصطناعي (المرحلة ٥)."
+  },
+  "aiPlans": {
+    "title": "مقارنة خطط الذكاء الاصطناعي",
+    "list": {
+      "title": "خطط الذكاء الاصطناعي",
+      "subtitle": "الخطط الشمسية المولّدة عبر جميع العملاء.",
+      "searchPlaceholder": "ابحث بالعميل…",
+      "filterTier": "الفئة",
+      "allTiers": "كل الفئات",
+      "empty": "لم يتم توليد خطط بعد.",
+      "col": {
+        "client": "العميل",
+        "tier": "الفئة الموصى بها",
+        "systemSize": "حجم النظام",
+        "estCost": "التكلفة التقديرية",
+        "created": "تاريخ الإنشاء"
+      }
+    },
+    "back": "العودة إلى العملاء",
+    "summary": { "budget": "الميزانية", "usage": "متوسط الاستهلاك اليومي", "roof": "مساحة السطح", "irradiance": "الإشعاع" },
+    "needSurvey": "أنشئ معاينة ميدانية لهذا العميل قبل توليد الخطط.",
+    "goToSurvey": "فتح المعاينة",
+    "noPlans": "لم يتم توليد أي خطط بعد.",
+    "generate": "توليد اقتراح الذكاء الاصطناعي",
+    "regenerate": "إعادة التوليد",
+    "generating": "جارٍ التوليد…",
+    "generateError": "فشل التوليد. حاول مرة أخرى.",
+    "recommended": "موصى به",
+    "viewerNote": "يمكن للفنيين عرض الخطط دون توليدها أو تعديلها.",
+    "tier": { "ECONOMY": "اقتصادي", "BALANCED": "متوازن", "PREMIUM": "متميّز" },
+    "field": {
+      "systemSize": "حجم النظام (ك.و)",
+      "panels": "الألواح",
+      "inverter": "العاكس (ك.و)",
+      "battery": "البطارية (ك.و.س)",
+      "payback": "فترة الاسترداد (سنوات)",
+      "monthlySavings": "التوفير الشهري (دولار)",
+      "totalCost": "إجمالي الاستثمار (دولار)"
+    },
+    "tenYearSavings": "توفير ١٠ سنوات",
+    "features": "المزايا",
+    "save": "حفظ التغييرات",
+    "saving": "جارٍ الحفظ…",
+    "saved": "تم الحفظ",
+    "select": "اختيار وتوليد عرض السعر",
+    "selectStub": "يأتي توليد عرض السعر في المرحلة ٦.",
+    "env": {
+      "title": "الأثر البيئي",
+      "co2": "ثاني أكسيد الكربون المُوفَّر / سنة",
+      "trees": "ما يعادل غرس الأشجار",
+      "lifetime": "الكربون المُوفَّر خلال ٢٥ سنة",
+      "tons": "{{n}} طن",
+      "treesUnit": "{{n}} شجرة"
+    },
+    "insights": {
+      "title": "رؤى الذكاء الاصطناعي",
+      "draftNote": "مخرجات الذكاء الاصطناعي مسودة — راجع وعدّل كل قيمة قبل الاختيار.",
+      "notes": "ملاحظات التركيب",
+      "warnings": "تحذيرات"
+    }
+  },
+  "quotation": {
+    "title": "عرض نظام شمسي",
+    "back": "العودة إلى العملاء",
+    "number": "رقم العرض",
+    "validUntil": "صالح حتى",
+    "preparedFor": "أُعدّ لـ",
+    "projectDetails": "تفاصيل المشروع",
+    "detail": { "system": "حجم النظام", "panels": "الألواح", "inverter": "العاكس", "battery": "البطارية" },
+    "items": {
+      "title": "المعدات والخدمات",
+      "description": "الوصف",
+      "category": "الفئة",
+      "qty": "الكمية",
+      "unit": "سعر الوحدة",
+      "total": "الإجمالي",
+      "add": "إضافة بند",
+      "newItem": "بند جديد"
+    },
+    "summary": {
+      "title": "الملخص المالي",
+      "subtotal": "المجموع الفرعي",
+      "discount": "خصم الحوافز البيئية",
+      "net": "الصافي",
+      "vatPercent": "ضريبة القيمة المضافة %",
+      "vatAmount": "ضريبة القيمة المضافة",
+      "final": "السعر النهائي"
+    },
+    "timeline": {
+      "title": "الجدول الزمني المقترح",
+      "survey": "المعاينة الميدانية",
+      "plan": "الخطة والعرض",
+      "installation": "التركيب",
+      "commissioning": "التشغيل"
+    },
+    "notes": { "title": "ملاحظات", "placeholder": "ملاحظات داخلية حول هذا العرض…" },
+    "actions": {
+      "exportPdf": "تصدير PDF",
+      "generating": "جارٍ التوليد…",
+      "sendWhatsapp": "إرسال عبر واتساب",
+      "sendEmail": "إرسال عبر البريد"
+    },
+    "emailSent": "تم تسجيل إرسال البريد (تجريبي).",
+    "pdfError": "فشل توليد PDF. هل تم إعداد تخزين Supabase؟",
+    "sent": "تم الإرسال: {{channels}}"
+  },
+  "quotationStatus": {
+    "DRAFT": "مسودة",
+    "SENT": "مُرسل",
+    "APPROVED": "معتمد",
+    "REJECTED": "مرفوض"
+  },
+  "surveyStatus": {
+    "DRAFT": "مسودة",
+    "COMPLETE": "مكتملة"
+  },
+  "quotations": {
+    "title": "عروض الأسعار",
+    "subtitle": "جميع العروض عبر عملائك.",
+    "searchPlaceholder": "ابحث بالرقم أو العميل…",
+    "filterStatus": "الحالة",
+    "allStatuses": "كل الحالات",
+    "empty": "لا توجد عروض أسعار بعد.",
+    "col": {
+      "number": "الرقم",
+      "client": "العميل",
+      "status": "الحالة",
+      "total": "الإجمالي",
+      "validUntil": "صالح حتى",
+      "created": "تاريخ الإنشاء"
+    }
+  },
+  "siteSurveys": {
+    "title": "المعاينات الميدانية",
+    "subtitle": "جميع معاينات العملاء وحالتها.",
+    "searchPlaceholder": "ابحث بالعميل…",
+    "filterStatus": "الحالة",
+    "allStatuses": "كل الحالات",
+    "empty": "لا توجد معاينات بعد.",
+    "col": {
+      "client": "العميل",
+      "status": "الحالة",
+      "monthlyBill": "الفاتورة الشهرية",
+      "roofArea": "مساحة السطح",
+      "updated": "آخر تحديث"
+    }
+  },
+  "inventoryCategory": {
+    "PANEL": "لوح",
+    "INVERTER": "عاكس",
+    "BATTERY": "بطارية",
+    "CABLE": "كابل",
+    "STRUCTURE": "هيكل",
+    "ACCESSORY": "ملحق"
+  },
+  "inventory": {
+    "title": "المخزون والمستودع",
+    "subtitle": "تتبّع مستويات المخزون والقيمة والموردين.",
+    "searchPlaceholder": "ابحث بالاسم أو الرمز أو العلامة…",
+    "addNew": "إضافة صنف جديد",
+    "export": "تصدير",
+    "empty": "لم يُعثر على أصناف",
+    "noSupplier": "—",
+    "skuExists": "يوجد صنف بهذا الرمز بالفعل.",
+    "stats": {
+      "value": "إجمالي قيمة المخزون",
+      "lowStock": "تنبيهات انخفاض المخزون",
+      "pending": "شحنات معلّقة",
+      "storage": "استغلال المستودع"
+    },
+    "tabs": {
+      "all": "الكل",
+      "panels": "الألواح الشمسية",
+      "inverters": "العاكسات",
+      "batteries": "البطاريات",
+      "accessories": "الملحقات"
+    },
+    "col": {
+      "item": "الصنف",
+      "category": "الفئة",
+      "brand": "العلامة",
+      "stock": "مستوى المخزون",
+      "cost": "سعر التكلفة",
+      "supplier": "المورّد",
+      "zone": "المنطقة"
+    },
+    "stockOf": "{{qty}} / الحد الأدنى {{min}}",
+    "addTitle": "إضافة صنف",
+    "editTitle": "تعديل صنف",
+    "field": {
+      "name": "الاسم",
+      "sku": "الرمز",
+      "category": "الفئة",
+      "brand": "العلامة",
+      "stockQty": "كمية المخزون",
+      "minStock": "الحد الأدنى",
+      "costPrice": "سعر التكلفة (دولار)",
+      "sellingPrice": "سعر البيع (دولار)",
+      "capacity": "السعة (للوحدة)",
+      "capacityHint": "كيلوواط للعاكس، كيلوواط·ساعة للبطارية، وعدد الألواح لكل وحدة للتركيب/الكابلات. تُستخدم لحساب كميات عرض السعر.",
+      "zone": "منطقة المستودع",
+      "supplier": "المورّد",
+      "image": "صورة الصنف"
+    },
+    "imageHint": "PNG أو JPG. يُرفع فورًا.",
+    "imageSaveFirst": "احفظ الصنف أولاً لإضافة صورة.",
+    "imageSet": "تم رفع الصورة",
+    "save": "حفظ",
+    "deleteConfirm": "حذف {{name}}؟ سيُحذف مبدئيًا ويمكن استعادته.",
+    "suppliers": {
+      "title": "الموردون المفضّلون",
+      "add": "إضافة مورّد",
+      "addTitle": "إضافة مورّد",
+      "empty": "لا موردين بعد.",
+      "items": "{{n}} صنف",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "deleteConfirm": "إزالة المورّد {{name}}؟"
+    }
+  },
+  "projects": {
+    "title": "متتبّع المشاريع",
+    "subtitle": "اسحب المشاريع عبر المراحل لتحديث حالتها.",
+    "searchPlaceholder": "ابحث بالعميل…",
+    "assignee": "المسؤول",
+    "allAssignees": "كل المسؤولين",
+    "unassigned": "غير مُعيّن",
+    "export": "تصدير",
+    "empty": "لا مشاريع",
+    "kwp": "{{n}} ك.و.ذ",
+    "assignAria": "تعيين فني",
+    "moveError": "تعذّر نقل المشروع — قد لا تملك الصلاحية."
+  },
+  "projectStage": {
+    "LEAD": "عميل محتمل",
+    "SITE_SURVEY": "معاينة ميدانية",
+    "PLAN_GENERATED": "تم إنشاء الخطة",
+    "QUOTATION_SENT": "تم إرسال العرض",
+    "APPROVED": "معتمد",
+    "INSTALLATION_SCHEDULED": "تركيب مجدول",
+    "INSTALLED": "مُركّب",
+    "MAINTENANCE": "صيانة"
+  },
+  "installation": {
+    "title": "التركيب",
+    "back": "العودة إلى المشاريع",
+    "for": "تركيب لـ {{name}}",
+    "none": "لم تتم جدولة التركيب بعد.",
+    "schedule": "جدولة التركيب",
+    "technician": "الفني المُعيّن",
+    "scheduledDate": "تاريخ الجدولة",
+    "status": "الحالة",
+    "notes": "ملاحظات التركيب",
+    "notesPlaceholder": "الأعمال المنجزة، المشكلات، الاعتماد…",
+    "photos": "صور التركيب",
+    "photosHint": "JPG أو PNG أو WebP",
+    "saveNotes": "حفظ الملاحظات",
+    "complete": "وضع علامة مكتمل",
+    "completed": "اكتمل في {{date}}",
+    "viewerNote": "لا تملك صلاحية تعديل هذا التركيب.",
+    "saveFirst": "جدوِل التركيب لتفعيل الصور."
+  },
+  "installationStatus": {
+    "SCHEDULED": "مجدول",
+    "IN_PROGRESS": "قيد التنفيذ",
+    "COMPLETED": "مكتمل"
+  },
+  "maintenance": {
+    "title": "الصيانة والخدمة",
+    "subtitle": "راقب الأنظمة المُركّبة والضمانات وطلبات الخدمة.",
+    "stats": {
+      "activeWarranties": "ضمانات نشطة",
+      "pendingRepairs": "إصلاحات معلّقة",
+      "next7Days": "الأيام السبعة القادمة"
+    },
+    "health": {
+      "title": "مراقبة صحة النظام",
+      "empty": "لا توجد أنظمة مُركّبة بعد."
+    },
+    "col": {
+      "client": "العميل",
+      "installDate": "تاريخ التركيب",
+      "lastService": "آخر خدمة",
+      "warranty": "الضمان",
+      "health": "الصحة",
+      "actions": "الإجراءات"
+    },
+    "manage": "إدارة",
+    "manageTitle": "إدارة النظام — {{name}}",
+    "healthStatus": "حالة الصحة",
+    "techNotes": "ملاحظات الفني",
+    "addVisit": "إضافة زيارة خدمة",
+    "visitDate": "تاريخ الزيارة",
+    "visitNotes": "ملاحظات الزيارة",
+    "logVisit": "تسجيل الزيارة",
+    "visits": "زيارات الخدمة",
+    "noVisits": "لا زيارات مسجّلة.",
+    "save": "حفظ",
+    "issues": {
+      "title": "بلاغات المشكلات",
+      "empty": "لا توجد بلاغات.",
+      "new": "بلاغ جديد",
+      "newTitle": "تسجيل مشكلة",
+      "client": "العميل",
+      "issueTitle": "العنوان",
+      "description": "الوصف",
+      "priority": "الأولوية",
+      "create": "إنشاء البلاغ",
+      "respond": "الرد",
+      "respondTitle": "الرد على البلاغ"
+    }
+  },
+  "healthStatus": {
+    "OPTIMIZED": "مُحسّن",
+    "ALERT": "تنبيه",
+    "CRITICAL": "حرج"
+  },
+  "warrantyStatus": {
+    "ACTIVE": "نشط",
+    "EXPIRING": "ينتهي قريبًا",
+    "EXPIRED": "منتهٍ",
+    "NONE": "لا يوجد"
+  },
+  "complaintPriority": {
+    "LOW": "منخفضة",
+    "MEDIUM": "متوسطة",
+    "URGENT": "عاجلة"
+  },
+  "complaintStatus": {
+    "OPEN": "مفتوح",
+    "IN_PROGRESS": "قيد المعالجة",
+    "RESOLVED": "تم الحل"
+  },
+  "nav": {
+    "sectionMain": "العمليات",
+    "sectionSystem": "النظام",
+    "dashboard": "لوحة التحكم",
+    "clients": "العملاء",
+    "siteSurveys": "المعاينات الميدانية",
+    "aiPlans": "خطط الذكاء الاصطناعي",
+    "quotations": "عروض الأسعار",
+    "projects": "المشاريع",
+    "maintenance": "الصيانة",
+    "inventory": "المخزون",
+    "settings": "الإعدادات"
+  },
+  "topbar": {
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "searchPlaceholder": "ابحث عن العملاء أو العروض أو المشاريع…",
+    "account": "الحساب",
+    "notifications": "الإشعارات"
+  },
+  "actions": {
+    "add": "إضافة",
+    "addClient": "إضافة عميل جديد",
+    "export": "تصدير",
+    "view": "عرض",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "more": "المزيد من الإجراءات"
+  },
+  "table": {
+    "showing": "عرض {{from}}–{{to}} من {{total}}",
+    "empty": "لا توجد سجلات للعرض",
+    "loading": "جارٍ تحميل البيانات…",
+    "previous": "السابق",
+    "next": "التالي",
+    "actions": "الإجراءات"
+  },
+  "select": {
+    "placeholder": "اختر…"
+  },
+  "input": {
+    "optional": "اختياري"
+  },
+  "status": {
+    "installed": "مُركّب",
+    "survey": "معاينة",
+    "lead": "عميل محتمل",
+    "pending": "قيد الانتظار",
+    "approved": "معتمد",
+    "quoted": "تم التسعير",
+    "scheduled": "مجدول",
+    "maintenance": "صيانة",
+    "critical": "حرج",
+    "urgent": "عاجل",
+    "optimized": "مُحسّن",
+    "alert": "تنبيه",
+    "lowStock": "مخزون منخفض",
+    "inStock": "متوفر"
+  },
+  "showcase": {
+    "title": "نظام التصميم",
+    "subtitle": "المرحلة الثانية — مكوّنات واجهة قابلة لإعادة الاستخدام مبنية وفق رموز سولارفلو.",
+    "buttons": "الأزرار",
+    "primary": "أساسي",
+    "secondary": "ثانوي",
+    "ghost": "شفّاف",
+    "default": "افتراضي",
+    "hover": "تمرير",
+    "disabled": "معطّل",
+    "loading": "تحميل",
+    "iconButtons": "أزرار الأيقونات",
+    "inputs": "الحقول والقوائم",
+    "inputDefault": "حقل افتراضي",
+    "inputFocusHint": "ركّز هنا — توهّج أخضر",
+    "inputDisabled": "حقل معطّل",
+    "inputError": "حقل به خطأ",
+    "errorMessage": "هذا الحقل مطلوب",
+    "cards": "البطاقات",
+    "card": "بطاقة",
+    "interactiveCard": "بطاقة تفاعلية — مرّر للرفع",
+    "statChips": "شارات الحالة",
+    "dataTable": "جدول البيانات",
+    "pageHeader": "ترويسة الصفحة"
+  },
+  "demo": {
+    "clientsTitle": "إدارة العملاء",
+    "clientsSubtitle": "ابحث وصفِّ وأدِر عملاء الطاقة الشمسية لديك.",
+    "colClient": "العميل",
+    "colRef": "المرجع",
+    "colLocation": "الموقع",
+    "colCapacity": "القدرة",
+    "colStatus": "الحالة"
+  }
+}

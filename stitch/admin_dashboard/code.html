@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SolarFlow CRM - Admin Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-container-high": "#e6e8ea",
+                "primary": "#0d631b",
+                "on-primary-fixed": "#002204",
+                "surface-container-highest": "#e0e3e5",
+                "primary-container": "#2e7d32",
+                "inverse-primary": "#88d982",
+                "on-background": "#191c1e",
+                "surface-tint": "#1b6d24",
+                "outline": "#707a6c",
+                "on-primary-container": "#cbffc2",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed": "#000767",
+                "surface-container": "#eceef0",
+                "surface-dim": "#d8dadc",
+                "on-error": "#ffffff",
+                "inverse-on-surface": "#eff1f3",
+                "on-secondary-container": "#6f5100",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#5c65c0",
+                "inverse-surface": "#2d3133",
+                "background": "#f7f9fb",
+                "on-primary": "#ffffff",
+                "secondary-container": "#fec330",
+                "on-surface-variant": "#40493d",
+                "primary-fixed-dim": "#88d982",
+                "tertiary-fixed": "#e0e0ff",
+                "on-tertiary-fixed-variant": "#343d96",
+                "surface-container-low": "#f2f4f6",
+                "secondary-fixed-dim": "#f8bd2a",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed-variant": "#005312",
+                "on-secondary-fixed": "#261a00",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "surface-variant": "#e0e3e5",
+                "secondary": "#795900",
+                "on-tertiary-container": "#f1efff",
+                "surface-bright": "#f7f9fb",
+                "primary-fixed": "#a3f69c",
+                "on-surface": "#191c1e",
+                "surface": "#f7f9fb",
+                "secondary-fixed": "#ffdfa0",
+                "tertiary-fixed-dim": "#bdc2ff",
+                "outline-variant": "#bfcaba",
+                "on-tertiary": "#ffffff",
+                "tertiary": "#434ca5",
+                "on-secondary-fixed-variant": "#5c4300"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.5rem",
+                "lg": "0.625rem",
+                "xl": "0.875rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "stack-xs": "4px",
+                "stack-sm": "8px",
+                "stack-lg": "24px",
+                "stack-md": "16px",
+                "stack-xl": "40px",
+                "gutter": "24px",
+                "base": "8px",
+                "container-padding-desktop": "32px",
+                "container-padding-mobile": "16px"
+            },
+            "fontFamily": {
+                "label-md": ["IBM Plex Sans"],
+                "title-lg": ["IBM Plex Sans"],
+                "headline-lg": ["IBM Plex Sans"],
+                "body-lg": ["IBM Plex Sans"],
+                "headline-lg-mobile": ["IBM Plex Sans"],
+                "headline-md": ["IBM Plex Sans"],
+                "display-lg": ["IBM Plex Sans"],
+                "body-md": ["IBM Plex Sans"],
+                "label-sm": ["IBM Plex Sans"]
+            },
+            "fontSize": {
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; background-color: #f8fafc; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .chart-container { position: relative; height: 300px; width: 100%; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        /* === SolarFlow UI uplift === */
+        body{background:radial-gradient(1100px 520px at 100% -8%,rgba(13,99,27,.06),transparent 60%),#f7f9fb!important}
+        aside h1{color:#a3f69c!important}
+        .shadow-sm{box-shadow:0 1px 2px rgba(16,24,20,.04),0 6px 18px -6px rgba(16,24,20,.10)!important}
+        .shadow-md{box-shadow:0 10px 28px -8px rgba(16,24,20,.14)!important}
+        .shadow-lg,.shadow-xl{box-shadow:0 18px 40px -12px rgba(13,99,27,.22)!important}
+        .bg-primary{background-image:linear-gradient(135deg,#127f28,#0a4d15)}
+        button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-gradient-to-b from-[#0d3a1b] to-[#121619] flex flex-col py-stack-lg z-50">
+<div class="px-gutter mb-stack-xl">
+<div class="flex items-center gap-stack-sm">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-fixed leading-none">SolarFlow</h1>
+<p class="font-label-sm text-label-sm text-surface-variant opacity-70">Precision Utility</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto scrollbar-hide">
+<ul class="space-y-1 px-4">
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-primary-fixed bg-primary-container/20 border-r-4 border-primary-fixed" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Clients</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span>Site Survey</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span>AI Plan Generator</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">request_quote</span>
+<span>Quotations</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span>Project Tracker</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">build</span>
+<span>Maintenance</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Inventory</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-3 font-label-md text-label-md rounded transition-colors text-surface-variant hover:bg-surface-variant/10 hover:text-primary-fixed mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-gutter mt-stack-lg pt-stack-lg border-t border-surface-variant/20">
+<button class="w-full py-3 bg-primary text-on-primary font-label-md text-label-md rounded-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Project
+            </button>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 h-16 ml-[280px] px-gutter w-[calc(100%-280px)] bg-surface-container-lowest border-b border-outline-variant shadow-sm flex justify-between items-center z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full font-body-md text-body-md focus:ring-2 focus:ring-primary/20" placeholder="Search clients, projects, or assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-lg ml-gutter">
+<div class="flex items-center gap-stack-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-stack-sm hover:bg-surface-container-low p-1 pr-3 rounded-full cursor-pointer transition-all">
+<img alt="User profile" class="w-8 h-8 rounded-full bg-surface-variant" data-alt="A professional headshot of a Middle Eastern executive in a business suit, looking confident and approachable. The background is a clean, modern office with soft natural lighting and a minimalist architectural feel, reflecting high-end solar industry leadership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz2MsRZlxGPYmVHrzKE8Hwv3gqFW4MBroBTzfbeLT1krGaAXIDlBxV4b_O_CvdpC5BqDyihQNSdmmuxwYt6S2LE4XT4ecqW9b0tkzJoEfLbJeZrM57mr9C2ANFebIQmIX_WhjWX0w163b6eTJlEwA2_YBhOIb7iBcN3G654dvcwVfAqAnM7Nvu9Xo5CLdrw4GQcgmWZtzY-g9gFrAN8VhdfYCcvemgWkMKHlw7S20edcAYrrR98h5YMQim37R18tDnMdN_N0JlAxqn"/>
+<span class="font-label-md text-label-md text-on-surface font-bold">Omar Al-Farsi</span>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[280px] pt-16 min-h-screen p-gutter max-w-[1440px]">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-stack-lg gap-stack-md">
+<div>
+<p class="font-label-md text-label-md text-primary font-bold mb-1">WELCOME BACK, ADMINISTRATOR</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Operations Overview</h2>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+                    Last 30 Days
+                </button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">download</span>
+                    Export Report
+                </button>
+</div>
+</div>
+<!-- Summary Cards (Top Row) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-stack-md mb-stack-lg">
+<!-- Total Clients -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined p-2 bg-primary/10 text-primary rounded-lg">groups</span>
+<span class="text-primary font-bold text-label-sm">+12%</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Clients</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">1,248</h3>
+</div>
+<!-- Active Quotations -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined p-2 bg-secondary-container/20 text-secondary rounded-lg">request_quote</span>
+<span class="text-secondary font-bold text-label-sm">42 New</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active Quotes</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">156</h3>
+</div>
+<!-- Installed Systems -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined p-2 bg-tertiary-container/20 text-tertiary rounded-lg">solar_power</span>
+<span class="text-tertiary font-bold text-label-sm">+5/wk</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Installed</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">892</h3>
+</div>
+<!-- Pending Maintenance -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined p-2 bg-error-container/20 text-error rounded-lg">build</span>
+<span class="text-error font-bold text-label-sm">Urgent</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Maintenance</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">23</h3>
+</div>
+<!-- Monthly Revenue -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined p-2 bg-primary/10 text-primary rounded-lg">payments</span>
+<span class="text-primary font-bold text-label-sm">8.4%</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Revenue (AED)</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">4.2M</h3>
+</div>
+<!-- Total Solar Capacity -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined p-2 bg-secondary-container/20 text-secondary rounded-lg">bolt</span>
+<span class="text-secondary font-bold text-label-sm">kWp</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Capacity</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">12,450</h3>
+</div>
+</div>
+<!-- Charts (Middle Row) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-lg mb-stack-lg">
+<!-- Monthly Revenue Bar Chart -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-stack-lg">
+<h4 class="font-title-lg text-title-lg text-on-surface">Monthly Revenue Trends</h4>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+</div>
+<div class="chart-container flex items-end justify-between gap-2 px-2">
+<!-- Bar Chart Implementation -->
+<div class="group relative flex-1 flex flex-col items-center">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-[40%] group-hover:bg-primary-container/40 transition-colors"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">Jan</span>
+</div>
+<div class="group relative flex-1 flex flex-col items-center">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-[55%] group-hover:bg-primary-container/40 transition-colors"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">Feb</span>
+</div>
+<div class="group relative flex-1 flex flex-col items-center">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-[75%] group-hover:bg-primary-container/40 transition-colors"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">Mar</span>
+</div>
+<div class="group relative flex-1 flex flex-col items-center">
+<div class="w-full bg-primary-container rounded-t-sm h-[90%] transition-colors"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">Apr</span>
+</div>
+<div class="group relative flex-1 flex flex-col items-center">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-[65%] group-hover:bg-primary-container/40 transition-colors"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">May</span>
+</div>
+<div class="group relative flex-1 flex flex-col items-center">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-[80%] group-hover:bg-primary-container/40 transition-colors"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">Jun</span>
+</div>
+</div>
+</div>
+<!-- Monthly Installations Line Chart -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-stack-lg">
+<h4 class="font-title-lg text-title-lg text-on-surface">Installation Velocity</h4>
+<div class="flex gap-2">
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm">Res</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm">Com</span>
+</div>
+</div>
+</div>
+<div class="chart-container flex items-end">
+<!-- SVG Line Chart Mockup -->
+<svg class="w-full h-full" viewbox="0 0 400 150">
+<path d="M0,130 L50,110 L100,120 L150,80 L200,90 L250,50 L300,70 L350,30 L400,45" fill="none" stroke="#795900" stroke-linecap="round" stroke-width="3"></path>
+<path d="M0,110 L50,100 L100,90 L150,100 L200,60 L250,40 L300,50 L350,20 L400,10" fill="none" stroke="#0d631b" stroke-dasharray="5,5" stroke-linecap="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle cx="350" cy="30" fill="#795900" r="4"></circle>
+<circle cx="350" cy="20" fill="#0d631b" r="4"></circle>
+</svg>
+<div class="absolute bottom-0 left-0 w-full flex justify-between px-2 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<span>WK 1</span><span>WK 2</span><span>WK 3</span><span>WK 4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Analytics (Bottom Row) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg">
+<!-- Client Budget Distribution (Donut Chart) -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm lg:col-span-1">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-stack-lg">Budget Segments</h4>
+<div class="flex flex-col items-center">
+<div class="relative w-48 h-48 mb-stack-lg">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#f1f5f9" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#0d631b" stroke-dasharray="70 100" stroke-linecap="round" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#795900" stroke-dasharray="25 100" stroke-dashoffset="-70" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md">70%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Enterprise</span>
+</div>
+</div>
+<div class="w-full space-y-2">
+<div class="flex justify-between items-center p-2 rounded bg-surface-container-low">
+<span class="font-label-md text-label-md">Enterprise (&gt;500kWp)</span>
+<span class="font-label-md text-label-md font-bold">70%</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded">
+<span class="font-label-md text-label-md">SME (50-500kWp)</span>
+<span class="font-label-md text-label-md font-bold text-secondary">25%</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded">
+<span class="font-label-md text-label-md">Residential (&lt;50kWp)</span>
+<span class="font-label-md text-label-md font-bold text-tertiary">5%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Most Requested Systems (Bar Chart) -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm lg:col-span-2">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-stack-lg">Popular Configuration Packages</h4>
+<div class="space-y-stack-lg">
+<!-- Progress Item -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-2">
+<span class="font-bold">Monofacial Industrial (High Density)</span>
+<span class="text-on-surface-variant">342 Requests</span>
+</div>
+<div class="w-full h-4 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[85%] rounded-full transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Progress Item -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-2">
+<span class="font-bold">Bifacial Tier-1 Tracking Systems</span>
+<span class="text-on-surface-variant">218 Requests</span>
+</div>
+<div class="w-full h-4 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[65%] rounded-full transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Progress Item -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-2">
+<span class="font-bold">Hybrid Storage Optimized (LFP)</span>
+<span class="text-on-surface-variant">156 Requests</span>
+</div>
+<div class="w-full h-4 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[45%] rounded-full transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Progress Item -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-2">
+<span class="font-bold">Off-Grid Remote Field Kits</span>
+<span class="text-on-surface-variant">89 Requests</span>
+</div>
+<div class="w-full h-4 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[25%] rounded-full transition-all duration-1000"></div>
+</div>
+</div>
+</div>
+<div class="mt-stack-xl flex items-center justify-center p-stack-lg bg-surface-container border border-dashed border-outline rounded-xl">
+<div class="text-center">
+<img alt="Data Illustration" class="mx-auto mb-4 opacity-50" data-alt="A sophisticated, minimalist architectural diagram showing the cross-section of a high-efficiency solar panel. The style is that of a premium industrial engineering schematic with clean lines, technical annotations, and a professional color palette of deep greens and slate greys, representing precision solar utility design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHwON5akND9BO3iSQiCXsZCLurYS399rtfoSz56DIbgFc1yp-00z_g6diR_n_IDKYtZ-wohC95Izcld_CKyHG--r3hJPeI88O_OmZTU_nMtu2by-aH8DTbOZsQYCjscrAzoRts_gHsnuTghC-7KRl97-Q7KrBxcEB4kE3cF8-mV7KXJg408qXe1sIFy63BS5vEL93mT93wnoeMKkS2jYDigun7BBWBNQloAQ0_nA2Dw8hnSP3iLJLt-K5cYtOayncwL9wwLQhkvVeM"/>
+<p class="font-label-md text-label-md text-on-surface-variant">Detailed market analysis available in the Quarterly Insights module.</p>
+<button class="mt-4 text-primary font-bold hover:underline">View Deep Dive Analytics</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Suppression Logic applied (not on Home/Dashboard) but adding per system prompt for relevance check if needed -->
+<!-- Determined active screen is Dashboard, so FAB is relevant -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined">add</span>
+<span class="absolute right-full mr-4 bg-inverse-surface text-on-primary-fixed px-3 py-1 rounded text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Quick Project Add</span>
+</button>
+<script>
+        // Micro-interactions for dashboard elements
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('border-primary');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('border-primary');
+            });
+        });
+
+        // Simple animation for numbers (could be expanded)
+        console.log('SolarFlow CRM Admin Dashboard Loaded');
+    </script>
+</body></html>

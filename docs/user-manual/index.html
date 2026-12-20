@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SolarFlow — User Manual</title>
+<style>
+  :root {
+    --green: #14532d;
+    --green-mid: #166534;
+    --green-soft: #dcfce7;
+    --ink: #1a1f1a;
+    --muted: #5b665e;
+    --line: #d8e0d9;
+    --bg-soft: #f4f7f4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+
+  /* ── Cover ── */
+  .cover {
+    page-break-after: always;
+    height: 250mm;
+    display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(160deg, #0c3d20 0%, #14532d 55%, #1c6b3a 100%);
+    color: #fff; border-radius: 6mm; padding: 22mm;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .cover .logo {
+    width: 22mm; height: 22mm; border-radius: 5mm; background: rgba(255,255,255,.12);
+    display: flex; align-items: center; justify-content: center; font-size: 30pt; margin-bottom: 12mm;
+  }
+  .cover h1 { font-size: 34pt; margin: 0 0 4mm; letter-spacing: -.5pt; }
+  .cover .sub { font-size: 14pt; opacity: .85; margin-bottom: 18mm; }
+  .cover .meta { font-size: 10pt; opacity: .7; border-top: 1px solid rgba(255,255,255,.25); padding-top: 6mm; }
+
+  /* ── Structure ── */
+  section.chapter { page-break-before: always; }
+  h2 {
+    font-size: 17pt; color: var(--green); margin: 0 0 2mm;
+    padding-bottom: 2mm; border-bottom: 2.5px solid var(--green);
+  }
+  h2 .no { color: #8aa892; font-weight: 700; margin-right: 3mm; }
+  .chapter-lead { color: var(--muted); margin: 2mm 0 6mm; font-size: 10.5pt; }
+  h3 { font-size: 12pt; color: var(--green-mid); margin: 7mm 0 2mm; }
+  p { margin: 2mm 0; }
+  ul, ol { margin: 2mm 0 3mm; padding-left: 6mm; }
+  li { margin: 1.2mm 0; }
+  strong { color: var(--green); }
+  .btn {
+    display: inline-block; background: var(--green-soft); color: var(--green);
+    border: 1px solid #b5d9bf; border-radius: 2mm; padding: 0 2mm; font-weight: 600; font-size: 9.5pt;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; white-space: nowrap;
+  }
+  .figure { margin: 5mm 0; page-break-inside: avoid; }
+  .figure img {
+    display: block; max-width: 100%; max-height: 200mm; width: auto; height: auto;
+    margin: 0 auto; border: 1px solid var(--line); border-radius: 2.5mm;
+    box-shadow: 0 1mm 3mm rgba(0,0,0,.08);
+  }
+  .figure figcaption { text-align: center; color: var(--muted); font-size: 9pt; margin-top: 2mm; }
+  .tip {
+    background: var(--bg-soft); border-left: 3px solid var(--green-mid);
+    padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; margin: 4mm 0; font-size: 9.8pt;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; page-break-inside: avoid;
+  }
+  .tip .t { font-weight: 700; color: var(--green); margin-right: 1.5mm; }
+  table { border-collapse: collapse; width: 100%; margin: 3mm 0; font-size: 9.3pt; page-break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 1.8mm 2.5mm; text-align: left; vertical-align: top; }
+  th { background: var(--green-soft); color: var(--green); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  td.c, th.c { text-align: center; }
+
+  /* ── TOC ── */
+  .toc { page-break-after: always; }
+  .toc h2 { margin-bottom: 6mm; }
+  .toc ol { list-style: none; padding: 0; margin: 0; }
+  .toc li {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 2.2mm 0; border-bottom: 1px dotted var(--line); font-size: 11pt;
+  }
+  .toc .no { color: #8aa892; font-weight: 700; width: 9mm; display: inline-block; }
+  .pipeline {
+    display: flex; flex-wrap: wrap; gap: 1.5mm; align-items: center; margin: 4mm 0;
+  }
+  .pipeline .stage {
+    background: var(--green-soft); color: var(--green); font-weight: 600; font-size: 8.6pt;
+    border: 1px solid #b5d9bf; border-radius: 5mm; padding: 1mm 3mm;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .pipeline .arrow { color: #8aa892; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ COVER ═══════════ -->
+<div class="cover">
+  <div class="logo">☀️</div>
+  <h1>SolarFlow<br>User Manual</h1>
+  <div class="sub">Precision Utility — managing the full solar customer lifecycle:<br>clients, site surveys, AI plans, quotations, installations, maintenance and inventory.</div>
+  <div class="meta">
+    Version 1.0 &nbsp;·&nbsp; July 2026 &nbsp;·&nbsp; Applies to the SolarFlow web application
+  </div>
+</div>
+
+<!-- ═══════════ TOC ═══════════ -->
+<div class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><span><span class="no">1</span> Welcome to SolarFlow</span></li>
+    <li><span><span class="no">2</span> Signing in</span></li>
+    <li><span><span class="no">3</span> Finding your way around</span></li>
+    <li><span><span class="no">4</span> Dashboard — Operations Overview</span></li>
+    <li><span><span class="no">5</span> Clients</span></li>
+    <li><span><span class="no">6</span> The client intake &amp; site survey form</span></li>
+    <li><span><span class="no">7</span> Site Surveys</span></li>
+    <li><span><span class="no">8</span> AI Plans — generating &amp; comparing proposals</span></li>
+    <li><span><span class="no">9</span> Quotations</span></li>
+    <li><span><span class="no">10</span> Projects — the pipeline board</span></li>
+    <li><span><span class="no">11</span> Installations</span></li>
+    <li><span><span class="no">12</span> Maintenance &amp; Service</span></li>
+    <li><span><span class="no">13</span> Inventory &amp; Stock</span></li>
+    <li><span><span class="no">14</span> Settings &amp; AI Tuning (administrators)</span></li>
+    <li><span><span class="no">15</span> Roles &amp; permissions reference</span></li>
+  </ol>
+</div>
+
+<!-- ═══════════ 1. WELCOME ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">1</span>Welcome to SolarFlow</h2>
+  <p class="chapter-lead">What the application does and how the pieces fit together.</p>
+
+  <p><strong>SolarFlow</strong> is a workspace for solar energy companies. It follows each customer from the first phone call to years of after-sales service, and keeps sales, engineering and warehouse teams working from the same data.</p>
+
+  <p>Every client moves through one pipeline:</p>
+  <div class="pipeline">
+    <span class="stage">Lead</span><span class="arrow">→</span>
+    <span class="stage">Site Survey</span><span class="arrow">→</span>
+    <span class="stage">Plan Generated</span><span class="arrow">→</span>
+    <span class="stage">Quotation Sent</span><span class="arrow">→</span>
+    <span class="stage">Approved</span><span class="arrow">→</span>
+    <span class="stage">Installation Scheduled</span><span class="arrow">→</span>
+    <span class="stage">Installed</span><span class="arrow">→</span>
+    <span class="stage">Maintenance</span>
+  </div>
+
+  <h3>Key ideas</h3>
+  <ul>
+    <li><strong>AI assists, humans decide.</strong> SolarFlow can generate three ready-made system proposals (Economy / Balanced / Premium) from a site survey. Every value the AI produces stays editable — nothing is sent to a customer without your review.</li>
+    <li><strong>Dual currency.</strong> Prices are managed in USD, and key totals also display their LBP equivalent using the exchange rate an administrator maintains in Settings.</li>
+    <li><strong>Two languages.</strong> The whole interface is available in English and Arabic. Switch anytime from the language selector in the top bar — Arabic flips the layout to right-to-left, and your choice is remembered.</li>
+    <li><strong>Three roles.</strong> Each user is an <strong>Admin</strong>, <strong>Sales</strong>, or <strong>Technician</strong>. The menus adapt to your role; chapter 15 has the full permission matrix.</li>
+  </ul>
+</section>
+
+<!-- ═══════════ 2. SIGNING IN ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">2</span>Signing in</h2>
+  <p class="chapter-lead">Accessing your SolarFlow workspace.</p>
+
+  <figure class="figure">
+    <img src="images/01-login.png" alt="Login screen">
+    <figcaption>The sign-in screen.</figcaption>
+  </figure>
+
+  <ol>
+    <li>Open the SolarFlow address in your browser. You'll see the <strong>Welcome back</strong> screen.</li>
+    <li>Enter your <strong>Email</strong> and <strong>Password</strong>. Use the eye icon to show or hide the password while typing.</li>
+    <li>Tick <span class="btn">Remember me</span> if you're on your own computer — you'll stay signed in after closing the browser. On a shared computer, leave it unticked and your session ends when the tab closes.</li>
+    <li>Click <span class="btn">Sign in</span>.</li>
+  </ol>
+
+  <div class="tip"><span class="t">No account?</span> There is no self-registration. Accounts are created by an administrator (see chapter 14, <em>User Access Control</em>). If you forgot your password, ask your administrator to set a new one.</div>
+  <div class="tip"><span class="t">Language:</span> the language selector is available on the sign-in screen too, so you can switch to Arabic before logging in.</div>
+</section>
+
+<!-- ═══════════ 3. NAVIGATION ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">3</span>Finding your way around</h2>
+  <p class="chapter-lead">The sidebar, the top bar, and global search.</p>
+
+  <h3>Sidebar</h3>
+  <p>The dark green sidebar on the left is the main menu, split into two groups:</p>
+  <ul>
+    <li><strong>Operations</strong> — Dashboard, Clients, Site Surveys, AI Plans, Quotations, Projects, Maintenance, Inventory.</li>
+    <li><strong>System</strong> — Settings (visible to administrators only).</li>
+  </ul>
+  <p>Entries you don't have permission to use are hidden automatically, so your menu may show fewer items than the screenshots in this manual (which were taken as an Admin).</p>
+
+  <h3>Top bar</h3>
+  <ul>
+    <li><strong>Search</strong> — the box labelled <em>“Search clients, quotes, projects…”</em> finds records across the app.</li>
+    <li><strong>Language selector</strong> — switch between English and Arabic.</li>
+    <li><strong>Account</strong> — your avatar and name, with the <strong>log out</strong> button beside it.</li>
+  </ul>
+</section>
+
+<!-- ═══════════ 4. DASHBOARD ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">4</span>Dashboard — Operations Overview</h2>
+  <p class="chapter-lead">Your at-a-glance picture of the business. This is the first screen after signing in.</p>
+
+  <figure class="figure">
+    <img src="images/02-dashboard.png" alt="Dashboard">
+    <figcaption>The Operations Overview dashboard.</figcaption>
+  </figure>
+
+  <h3>Stat cards</h3>
+  <table>
+    <tr><th>Card</th><th>What it shows</th></tr>
+    <tr><td><strong>Total Clients</strong></td><td>All clients currently in your workspace.</td></tr>
+    <tr><td><strong>Active Quotes</strong></td><td>Quotations that are still open (sent but not yet approved or rejected).</td></tr>
+    <tr><td><strong>Installed</strong></td><td>Systems whose installation is complete.</td></tr>
+    <tr><td><strong>Maintenance</strong></td><td>Systems in the after-sales maintenance stage.</td></tr>
+    <tr><td><strong>Revenue</strong></td><td>Total value of approved business.</td></tr>
+    <tr><td><strong>Total Capacity</strong></td><td>Combined size (kWp) of installed systems.</td></tr>
+  </table>
+
+  <h3>Charts</h3>
+  <ul>
+    <li><strong>Monthly Revenue Trends</strong> — approved revenue by month.</li>
+    <li><strong>Installation Velocity</strong> — completed installations per month, split Residential vs Commercial.</li>
+    <li><strong>Budget Segments</strong> — how client budgets distribute across Residential, SME and Enterprise.</li>
+    <li><strong>Popular Configuration Packages</strong> — how often each AI tier (Economy / Balanced / Premium) is generated.</li>
+  </ul>
+  <div class="tip"><span class="t">Note:</span> charts fill up as real activity accumulates — a new workspace shows mostly empty charts until quotations are approved and installations are completed.</div>
+</section>
+
+<!-- ═══════════ 5. CLIENTS ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">5</span>Clients</h2>
+  <p class="chapter-lead">The heart of SolarFlow — every customer record starts here.</p>
+
+  <figure class="figure">
+    <img src="images/03-clients.png" alt="Client Management">
+    <figcaption>Client Management — search, filter and manage your solar clients.</figcaption>
+  </figure>
+
+  <h3>Reading the list</h3>
+  <p>Each row shows the client, their reference number (e.g. <em>SF-1001</em>), phone, location, budget, property type, current <strong>status</strong> in the pipeline, and the assigned engineer.</p>
+
+  <h3>Finding a client</h3>
+  <ul>
+    <li>Type a name, reference, phone or location into the search box.</li>
+    <li>Use the <strong>All / Residential / Business</strong> tabs to filter by property type.</li>
+    <li>Filter by <strong>Status</strong> or <strong>Location</strong> with the dropdowns.</li>
+  </ul>
+
+  <h3>Actions</h3>
+  <ul>
+    <li><span class="btn">Add New Client</span> opens the intake &amp; site survey form (chapter 6).</li>
+    <li>The row menu lets you <strong>edit</strong> a client, open their <strong>AI plans</strong>, or <strong>delete</strong> them.</li>
+    <li><span class="btn">Export</span> downloads the current list.</li>
+  </ul>
+  <div class="tip"><span class="t">Safe delete:</span> deleting a client is a <em>soft delete</em> — an administrator can restore the record later.</div>
+</section>
+
+<!-- ═══════════ 6. INTAKE FORM ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">6</span>The client intake &amp; site survey form</h2>
+  <p class="chapter-lead">One form captures who the client is <em>and</em> the technical facts about their site. Accurate surveys produce accurate AI plans.</p>
+
+  <figure class="figure">
+    <img src="images/04-client-intake.png" alt="New Client and Site Survey form">
+    <figcaption>New Client &amp; Site Survey.</figcaption>
+  </figure>
+
+  <h3>Sections of the form</h3>
+  <ul>
+    <li><strong>Personal Details</strong> — full name, phone, location, property type, budget (USD), status, notes and the assigned engineer.</li>
+    <li><strong>Technical Metrics</strong> — monthly bill (USD), daily usage (kWh), roof area (m²), solar irradiance, roof azimuth, grid availability (h/day), desired backup hours, and generator usage.</li>
+    <li><strong>Infrastructure &amp; Preferences</strong> — tick the client's main appliances (AC, refrigerator, water pump…), and choose a battery preference (no backup / essential loads / whole home) and inverter preference (string / hybrid / microinverters).</li>
+    <li><strong>Media &amp; Documentation</strong> — upload roof photos (up to 5 images) and a photo of the electrical panel or single-line diagram. <em>Save the client first to enable uploads.</em></li>
+  </ul>
+
+  <h3>AI Capacity Insight</h3>
+  <p>As soon as the form has daily usage, roof area and irradiance, the <strong>AI Capacity Insight</strong> panel shows a live rough estimate: recommended system size, panel count, and expected daily generation. It's a heuristic preview — the full AI proposal refines it later.</p>
+
+  <div class="tip"><span class="t">Drafts:</span> the form auto-saves a draft as you work (<em>“Saving draft… / Draft saved”</em>), so a survey interrupted in the field isn't lost. A survey is marked <strong>Complete</strong> once the technical data is filled in.</div>
+  <div class="tip"><span class="t">Technicians:</span> can edit the survey sections but not the client's personal details.</div>
+</section>
+
+<!-- ═══════════ 7. SITE SURVEYS ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">7</span>Site Surveys</h2>
+  <p class="chapter-lead">All surveys across all clients, in one list.</p>
+
+  <figure class="figure">
+    <img src="images/06-site-surveys.png" alt="Site Surveys list">
+    <figcaption>The Site Surveys list.</figcaption>
+  </figure>
+
+  <p>Use this screen to see which clients still need a visit: each row shows the client and whether their survey is a <strong>Draft</strong> or <strong>Complete</strong>. Open a row to continue editing the survey in the same form described in chapter 6.</p>
+</section>
+
+<!-- ═══════════ 8. AI PLANS ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">8</span>AI Plans — generating &amp; comparing proposals</h2>
+  <p class="chapter-lead">Turn a completed survey into three costed system designs, review them, and pick one.</p>
+
+  <h3>The AI Plans list</h3>
+  <figure class="figure">
+    <img src="images/07-ai-plans-list.png" alt="AI Plans list">
+    <figcaption>All generated plans across clients, filterable by tier.</figcaption>
+  </figure>
+
+  <h3>Generating a proposal</h3>
+  <ol>
+    <li>Open a client's plans (from the Clients list row menu, or from this list).</li>
+    <li>Click <span class="btn">Generate AI Proposal</span>. A summary strip at the top reminds you of the survey inputs: budget, average daily usage, roof area and irradiance.</li>
+    <li>After a moment, three side-by-side plans appear: <strong>Economy</strong>, <strong>Balanced</strong> and <strong>Premium</strong>. One carries a <strong>Recommended</strong> badge.</li>
+  </ol>
+
+  <figure class="figure">
+    <img src="images/05-ai-plans-compare.png" alt="AI Plan Comparison">
+    <figcaption>AI Plan Comparison — three editable tiers, environmental impact and AI insights.</figcaption>
+  </figure>
+
+  <h3>Reviewing and editing</h3>
+  <ul>
+    <li>Each tier lists <strong>system size, panels, inverter, battery, total investment, monthly savings and payback</strong>, plus a 10-year savings figure and feature highlights.</li>
+    <li><strong>Every field is editable.</strong> Adjust any value to match reality, then click <span class="btn">Save changes</span> on that tier.</li>
+    <li>Amber banners warn when a plan <em>exceeds the client's stated budget</em>.</li>
+    <li>The <strong>Environmental Impact</strong> card shows CO₂ avoided per year, tree-planting equivalent and 25-year CO₂ savings; <strong>AI Insights</strong> lists installation notes and warnings.</li>
+    <li>Not happy with the result? Click <span class="btn">Regenerate</span> for a fresh proposal.</li>
+  </ul>
+
+  <h3>Selecting a plan</h3>
+  <p>When the client has chosen, click <span class="btn">Select &amp; Generate Quotation</span> under that tier. SolarFlow creates a quotation pre-filled with the plan's equipment and pricing, and moves the client forward in the pipeline.</p>
+
+  <div class="tip"><span class="t">Remember:</span> AI output is a draft — review and edit every value before selecting. Technicians can view plans but cannot generate or edit them.</div>
+</section>
+
+<!-- ═══════════ 9. QUOTATIONS ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">9</span>Quotations</h2>
+  <p class="chapter-lead">Build the commercial offer, export it as a PDF, and send it to the client. (Admin &amp; Sales only.)</p>
+
+  <h3>The quotations list</h3>
+  <figure class="figure">
+    <img src="images/08-quotations.png" alt="Quotations list">
+    <figcaption>All proposals across clients, with their status: Draft, Sent, Approved or Rejected.</figcaption>
+  </figure>
+
+  <h3>The proposal editor</h3>
+  <figure class="figure">
+    <img src="images/09-quotation-detail.png" alt="Quotation detail">
+    <figcaption>The Solar System Proposal screen.</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Header</strong> — quotation number (e.g. <em>Q-2026-0003</em>), status badge, the <strong>Valid until</strong> date, the client it's prepared for, and the headline system specs.</li>
+    <li><strong>Equipment &amp; Services</strong> — the line items. Edit descriptions, categories, quantities and unit prices in place; totals recalculate instantly. Use <span class="btn">Add line item</span> for extras and the bin icon to remove a row.</li>
+    <li><strong>Financial Summary</strong> — subtotal, an editable <strong>eco-incentive discount</strong>, editable <strong>VAT&nbsp;%</strong>, and the <strong>final price in USD and LBP</strong>.</li>
+    <li><strong>Proposed Timeline</strong> — the four delivery steps shown to the client: site survey → plan &amp; quotation → installation → commissioning.</li>
+    <li><strong>CRM Notes</strong> — internal notes about the negotiation; the client never sees these.</li>
+  </ul>
+
+  <h3>Sending the proposal</h3>
+  <ol>
+    <li>Click <span class="btn">Export PDF</span> to produce a polished, customer-ready PDF (with your company logo from Settings).</li>
+    <li>Click <span class="btn">Send via WhatsApp</span> or <span class="btn">Send via Email</span> to deliver it. Sending marks the quotation <strong>Sent</strong>.</li>
+    <li>When the client decides, update the status to <strong>Approved</strong> or <strong>Rejected</strong> — approval moves the project into the installation pipeline.</li>
+  </ol>
+</section>
+
+<!-- ═══════════ 10. PROJECTS ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">10</span>Projects — the pipeline board</h2>
+  <p class="chapter-lead">A Kanban view of every project, one column per pipeline stage.</p>
+
+  <figure class="figure">
+    <img src="images/10-projects-kanban.png" alt="Project Tracker kanban board">
+    <figcaption>The Project Tracker. Drag cards between columns to move projects through the pipeline.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Each card shows the client, reference, property type, current status, system size (kWp) once known, and the assigned technician.</li>
+    <li><strong>Drag a card</strong> to another column to change its stage — the change is recorded in the project's stage history.</li>
+    <li>Assign or reassign a <strong>technician</strong> straight from the card's dropdown.</li>
+    <li>Filter the board by <strong>assignee</strong> or search by client; <span class="btn">Export</span> downloads the project list.</li>
+    <li>The wrench icon on a card opens the project's <strong>Installation</strong> view (chapter 11).</li>
+  </ul>
+  <div class="tip"><span class="t">Permissions:</span> Admin and Sales can move any card; technicians can only move their own assigned projects. If a move isn't allowed, the card snaps back with a message.</div>
+</section>
+
+<!-- ═══════════ 11. INSTALLATION ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">11</span>Installations</h2>
+  <p class="chapter-lead">Schedule the work, document it with photos, and mark it done.</p>
+
+  <figure class="figure">
+    <img src="images/11-installation.png" alt="Installation view">
+    <figcaption>The Installation view for a project.</figcaption>
+  </figure>
+
+  <ol>
+    <li>Open a project's installation view (wrench icon on the Projects board). If nothing is scheduled yet, click <span class="btn">Schedule installation</span>.</li>
+    <li>Choose the <strong>assigned technician</strong>, the <strong>scheduled date</strong> and the <strong>status</strong> (Scheduled → In&nbsp;Progress → Completed).</li>
+    <li>During the job, write <strong>installation notes</strong> (work performed, issues, sign-off) and upload <strong>installation photos</strong>.</li>
+    <li>When the system is live, click <span class="btn">Mark completed</span>. The project moves to <strong>Installed</strong> and becomes visible in Maintenance.</li>
+  </ol>
+  <div class="tip"><span class="t">Who can edit:</span> administrators and the assigned technician. Everyone else sees a read-only view.</div>
+</section>
+
+<!-- ═══════════ 12. MAINTENANCE ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">12</span>Maintenance &amp; Service</h2>
+  <p class="chapter-lead">After-sales care: system health, warranties, service visits and customer issues.</p>
+
+  <figure class="figure">
+    <img src="images/12-maintenance.png" alt="Maintenance and Service">
+    <figcaption>Maintenance &amp; Service — health monitoring, warranties and issue reports.</figcaption>
+  </figure>
+
+  <h3>System Health Monitoring</h3>
+  <p>Every installed system is listed with its install date, last service, <strong>warranty</strong> state (Active / Expiring / Expired / None) and <strong>health</strong> (Optimized / Alert / Critical). The stat cards on top summarise active warranties, pending repairs, and visits due in the next 7 days.</p>
+
+  <h3>Managing a system</h3>
+  <ol>
+    <li>Click <span class="btn">Manage</span> on a row.</li>
+    <li>Update the <strong>health status</strong> and <strong>technician notes</strong>.</li>
+    <li>Log a <strong>service visit</strong> with its date and notes — visits build the system's service history.</li>
+  </ol>
+
+  <h3>Issue Reports</h3>
+  <p>Customer complaints live in the <strong>Issue Reports</strong> panel. Click <span class="btn">New Issue</span> to log one (client, title, description, priority). Issues move through <strong>Open → In&nbsp;Progress → Resolved</strong>; use <span class="btn">Respond</span> to add the resolution.</p>
+</section>
+
+<!-- ═══════════ 13. INVENTORY ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">13</span>Inventory &amp; Stock</h2>
+  <p class="chapter-lead">Panels, inverters, batteries and accessories — what's in the warehouse and what needs reordering.</p>
+
+  <figure class="figure">
+    <img src="images/13-inventory.png" alt="Inventory and Stock">
+    <figcaption>Inventory &amp; Stock — levels, value and suppliers.</figcaption>
+  </figure>
+
+  <ul>
+    <li>The stat cards show <strong>total inventory value</strong>, <strong>low-stock alerts</strong>, pending shipments and storage utilisation.</li>
+    <li>Filter by category with the tabs (<em>Solar Panels / Inverters / Batteries / Accessories</em>) or search by name, SKU or brand.</li>
+    <li>Each item shows its <strong>stock level against its minimum</strong> (e.g. <em>3 / min 10</em>) — items below minimum are flagged.</li>
+    <li><span class="btn">Add New Item</span> records name, SKU, category, brand, stock quantity, minimum stock, cost and selling price, unit capacity, warehouse zone, supplier and a photo.</li>
+    <li>The <strong>Preferred Suppliers</strong> panel keeps supplier contact details alongside the items they provide.</li>
+  </ul>
+  <div class="tip"><span class="t">Why capacity matters:</span> an item's “capacity per unit” (kW for inverters, kWh for batteries) is used to size quantities automatically when a quotation is generated from an AI plan.</div>
+  <div class="tip"><span class="t">Permissions:</span> everyone can view inventory; only administrators can add, edit or delete items and suppliers.</div>
+</section>
+
+<!-- ═══════════ 14. SETTINGS ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">14</span>Settings &amp; AI Tuning <span style="font-size:10pt;color:var(--muted)">(administrators)</span></h2>
+  <p class="chapter-lead">Company identity, pricing behaviour of the AI, and team access.</p>
+
+  <figure class="figure">
+    <img src="images/14-settings.png" alt="Settings and AI Tuning">
+    <figcaption>Settings — company profile, AI tuning parameters and user access control.</figcaption>
+  </figure>
+
+  <h3>Company Profile</h3>
+  <p>Company name, VAT number, contact details, HQ address and the <strong>logo</strong> that appears on exported quotation PDFs. This is also where you maintain the <strong>USD → LBP exchange rate</strong> used for all dual-currency displays — keep it current, it's volatile.</p>
+
+  <h3>AI Tuning Parameters</h3>
+  <p>These knobs control how the AI prices and sizes its proposals:</p>
+  <ul>
+    <li><strong>Pricing margins</strong> — markup % per tier (Economy / Balanced / Premium).</li>
+    <li><strong>Efficiency threshold</strong> and <strong>irradiance adjustment</strong> — sizing conservatism.</li>
+    <li><strong>Hardware costs</strong> — panel cost/kW, inverter cost/kW, battery cost/kWh, base install cost, panel wattage, electricity tariff.</li>
+  </ul>
+  <div class="tip"><span class="t">Note:</span> changes apply to <em>newly generated</em> plans only; existing plans and quotations are untouched. Unset fields fall back to sensible defaults.</div>
+
+  <h3>User Access Control</h3>
+  <ol>
+    <li>Click <span class="btn">Invite Member</span>.</li>
+    <li>Enter their full name, email, <strong>role</strong> (Admin / Sales / Technician) and an initial password to share with them.</li>
+    <li>Use <span class="btn">Deactivate</span> / <span class="btn">Activate</span> to suspend or restore access — deactivated users can't sign in.</li>
+  </ol>
+</section>
+
+<!-- ═══════════ 15. ROLES ═══════════ -->
+<section class="chapter">
+  <h2><span class="no">15</span>Roles &amp; permissions reference</h2>
+  <p class="chapter-lead">What each role can see and do. The interface hides what you can't use; the server enforces the same rules.</p>
+
+  <table>
+    <tr><th>Capability</th><th class="c">Admin</th><th class="c">Sales</th><th class="c">Technician</th></tr>
+    <tr><td>Manage users, settings &amp; AI tuning</td><td class="c">✅</td><td class="c">—</td><td class="c">—</td></tr>
+    <tr><td>Create / edit / delete clients</td><td class="c">✅</td><td class="c">✅</td><td class="c">view only</td></tr>
+    <tr><td>Create &amp; edit site surveys</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+    <tr><td>Generate &amp; edit AI plans</td><td class="c">✅</td><td class="c">✅</td><td class="c">view only</td></tr>
+    <tr><td>Create, edit &amp; send quotations</td><td class="c">✅</td><td class="c">✅</td><td class="c">—</td></tr>
+    <tr><td>Move projects between stages</td><td class="c">✅</td><td class="c">✅</td><td class="c">own projects</td></tr>
+    <tr><td>Installations (notes, photos, complete)</td><td class="c">✅</td><td class="c">view</td><td class="c">✅ own</td></tr>
+    <tr><td>Maintenance records &amp; service visits</td><td class="c">✅</td><td class="c">view</td><td class="c">✅</td></tr>
+    <tr><td>Inventory management</td><td class="c">✅</td><td class="c">view</td><td class="c">view</td></tr>
+    <tr><td>Dashboard</td><td class="c">✅</td><td class="c">✅</td><td class="c">limited</td></tr>
+  </table>
+
+  <h3>Client status reference</h3>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td><strong>Lead</strong></td><td>New prospect; no site visit yet.</td></tr>
+    <tr><td><strong>Survey</strong></td><td>Site survey in progress or complete.</td></tr>
+    <tr><td><strong>Plan Generated</strong></td><td>AI proposals exist and are under review.</td></tr>
+    <tr><td><strong>Quoted</strong></td><td>A quotation has been sent to the client.</td></tr>
+    <tr><td><strong>Approved</strong></td><td>Client accepted the offer.</td></tr>
+    <tr><td><strong>Scheduled</strong></td><td>Installation date and technician booked.</td></tr>
+    <tr><td><strong>Installed</strong></td><td>System commissioned and running.</td></tr>
+    <tr><td><strong>Maintenance</strong></td><td>In after-sales care: warranty, visits, issue tracking.</td></tr>
+  </table>
+
+  <p style="margin-top:10mm;color:var(--muted);font-size:9pt;border-top:1px solid var(--line);padding-top:3mm;">
+    SolarFlow User Manual · v1.0 · July 2026. Screenshots were taken with demonstration data; your workspace will show your own clients and figures.
+  </p>
+</section>
+
+</body>
+</html>

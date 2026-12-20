@@ -1,0 +1,32 @@
+/* IBM Plex Sans (LTR) + IBM Plex Sans Arabic (RTL). Both weights 400–700.
+   IBM Plex Sans was chosen specifically for its strong Arabic support. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* font-sans resolves to IBM Plex Sans, falling back to IBM Plex Sans Arabic
+       for Arabic glyphs — see tailwind.config.ts fontFamily.sans */
+    @apply font-sans antialiased;
+  }
+
+  body {
+    @apply bg-background text-on-surface;
+    margin: 0;
+    min-height: 100vh;
+    /* Faint solar-green ambient glow anchored top-end for depth behind content. */
+    background-image: radial-gradient(
+      1100px 520px at 100% -8%,
+      rgba(13, 99, 27, 0.06),
+      transparent 60%
+    );
+    background-attachment: fixed;
+  }
+
+  /* Direction is driven by <html dir="..."> which i18n toggles per locale.
+     Use logical CSS properties (margin-inline / padding-inline) in components
+     so layout mirrors automatically between LTR and RTL. */
+}
